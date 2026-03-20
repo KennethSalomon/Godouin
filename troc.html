@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Troc & Échange — Success Business · Cotonou</title>
+<meta name="description" content="Échangez votre smartphone chez Success Business, Cotonou. Estimation honnête, transaction rapide, conditions transparentes.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+<link rel="dns-prefetch" href="https://unpkg.com">
+<link rel="dns-prefetch" href="https://prod.spline.design">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.92/build/spline-viewer.js"></script>
+
+<style>
+/* ═══════════════════════════════════════
+   PALETTE TROC — NOIR / ROUGE / ORANGE
+   bg: #000000  accent1: #CF0A0A  accent2: #DC5F00
+   ═══════════════════════════════════════ */
+:root{
+  --bg:#000000;--bg2:#0D0D0D;--bg3:#141414;--bg4:#1A1A1A;
+  --red:#CF0A0A;--orange:#DC5F00;
+  --black:#000000;--white:#F2F2F2;
+  --text:#F2F2F2;--muted:rgba(242,242,242,.48);
+  --border:rgba(207,10,10,.22);--border2:rgba(220,95,0,.3);
+  --citron:#CF0A0A;--jaune:#DC5F00;--rad:3px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{overflow-x:hidden;scroll-behavior:auto;-webkit-text-size-adjust:100%;}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;}
+::-webkit-scrollbar{width:2px;}
+::-webkit-scrollbar-track{background:var(--bg2);}
+::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+a,button,.nav-cta,.btn-primary,.btn-outline,.btn-wa-lg,.submit-btn{min-height:44px;}
+
+.cur-dot{width:6px;height:6px;background:var(--orange);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;will-change:transform;box-shadow:0 0 10px rgba(220,95,0,.7);}
+.cur-ring{width:30px;height:30px;border:1px solid rgba(220,95,0,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;will-change:transform;transition:width .2s,height .2s;}
+@media(hover:none){.cur-dot,.cur-ring{display:none;}}
+/* glow pulse boutons */
+@keyframes btnGlow{0%,100%{box-shadow:0 0 28px rgba(207,10,10,.3);}50%{box-shadow:0 0 48px rgba(220,95,0,.55),0 0 80px rgba(207,10,10,.18);}}
+.btn-primary{animation:btnGlow 3s ease-in-out infinite;}
+/* lumière balayante sur cond-cards */
+.cond-card{isolation:isolate;}
+.cond-card::after{content:'';position:absolute;inset:0;opacity:0;transition:opacity .4s;pointer-events:none;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(220,95,0,.08),transparent);}
+
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
+.ld-logo{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:.1em;opacity:0;transform:translateY(12px);}
+.ld-logo .s{color:var(--red);}.ld-logo .b{color:var(--white);}
+.ld-track{width:140px;height:1px;background:rgba(255,255,255,.08);}
+.ld-fill{height:1px;width:0;background:linear-gradient(to right,var(--red),var(--orange));}
+.ld-sub{font-size:.5rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(255,255,255,.3);opacity:0;}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:0 52px;height:70px;background:rgba(0,0,0,0.75);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(207,10,10,.15);transition:border-color .4s;}
+.nav-brand{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:8px;}
+.nav-brand .s{color:var(--red);}.nav-brand .b{color:var(--white);}
+.nav-links{display:flex;align-items:center;gap:30px;list-style:none;}
+.nav-links a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(255,255,255,.45);text-decoration:none;transition:color .25s;}
+.nav-links a:hover,.nav-links a.active{color:var(--orange);}
+.nav-cta{background:var(--red);color:#fff;padding:10px 22px;border-radius:var(--rad);font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:background .3s;}
+.nav-cta svg{width:14px;height:14px;fill:currentColor;}
+.nav-cta:hover{background:var(--orange);}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
+.nav-burger span{display:block;width:22px;height:1.5px;background:var(--orange);transition:.3s;}
+.nav-links.mob-open{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);z-index:790;align-items:center;justify-content:center;gap:32px;}
+.nav-links.mob-open a{font-size:1.4rem;color:var(--white);}
+.nav-links.mob-open a:hover,.nav-links.mob-open a.active{color:var(--orange);}
+
+/* HERO SPLINE */
+#troc-hero{position:relative;width:100%;height:100dvh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#000;}
+.spline-bg{position:absolute;inset:0;z-index:0;}
+.spline-bg spline-viewer{position:absolute;inset:0;width:100%;height:100%;}
+.spline-ph-wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#000;}
+.spline-ph-wrap span{font-family:'Syne',sans-serif;font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(207,10,10,.5);}
+/* Overlays sombres — ne masquent plus l'animation 3D */
+.hero-ov-top{position:absolute;top:0;left:0;right:0;height:120px;background:linear-gradient(to bottom,rgba(0,0,0,.55),transparent);z-index:1;pointer-events:none;}
+.hero-ov-bot{position:absolute;bottom:0;left:0;right:0;height:80px;background:linear-gradient(to top,var(--bg),transparent);z-index:1;pointer-events:none;}
+.hero-ov-sides{display:none;}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:860px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(207,10,10,.55);color:#ff4444;padding:6px 18px;border-radius:999px;font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;font-weight:700;margin-bottom:28px;opacity:0;background:rgba(0,0,0,.4);backdrop-filter:blur(12px);}
+.hero-eyebrow::before{content:'';width:6px;height:6px;background:#ff4444;border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
+/* AJOUT — float animation for hero images */
+@keyframes floatHero{0%,100%{transform:translateY(0);}50%{transform:translateY(-14px);}}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3.2rem,7vw,7rem);line-height:.9;font-weight:800;letter-spacing:-.03em;color:#ffffff;margin-bottom:22px;opacity:0;transform:translateY(40px);text-shadow:0 2px 30px rgba(0,0,0,.5);}
+.hero-title .accent{color:#ff4444;}
+.hero-title .light{color:#ff8844;}
+.hero-sub{font-size:clamp(.9rem,1.5vw,1.05rem);color:rgba(255,255,255,.78);line-height:1.8;max-width:520px;margin:0 auto 38px;opacity:0;text-shadow:0 1px 12px rgba(0,0,0,.4);}
+.hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;opacity:0;}
+.scroll-cue{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:8px;animation:fadeHint 3.5s ease 2s both;}
+@keyframes fadeHint{0%{opacity:0;transform:translateX(-50%) translateY(12px);}30%{opacity:1;transform:translateX(-50%) translateY(0);}75%{opacity:1;}100%{opacity:0;}}
+.scroll-cue span{font-size:.55rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(255,100,100,.8);font-family:'Syne',sans-serif;font-weight:700;}
+.scroll-line{width:1px;height:38px;background:linear-gradient(to bottom,transparent,rgba(255,80,80,.7));animation:scrollLine 1.8s ease-in-out infinite;}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+
+.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:14px 28px;border-radius:var(--rad);font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;box-shadow:0 0 24px rgba(207,10,10,.18);transition:background .3s;}
+.btn-primary:hover{background:var(--black);}
+.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(207,10,10,.35);color:var(--red);padding:14px 28px;border-radius:var(--rad);font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;background:rgba(238,238,238,0.18);backdrop-filter:blur(8px);transition:background .3s;}
+.btn-outline:hover{background:rgba(207,10,10,.07);}
+.btn-wa-lg{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:16px 36px;border-radius:var(--rad);font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;transition:transform .25s,box-shadow .3s;box-shadow:0 0 40px rgba(37,211,102,.18);}
+.btn-wa-lg:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,211,102,.38);}
+
+.strip{background:linear-gradient(90deg,var(--red),var(--orange),var(--red));padding:16px 0;overflow:hidden;}
+.strip-inner{display:flex;width:max-content;animation:marquee 22s linear infinite;}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.strip-item{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;color:rgba(255,255,255,.9);letter-spacing:.22em;text-transform:uppercase;padding:0 36px;white-space:nowrap;display:flex;align-items:center;gap:22px;}
+.strip-dot{width:4px;height:4px;background:#fff;border-radius:50%;opacity:.5;}
+
+section{padding:100px 52px;}
+.sec-inner{max-width:1200px;margin:0 auto;}
+.sec-label{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--orange);font-weight:700;font-style:italic;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.sec-label::before{content:'//';opacity:.6;}
+.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.6rem,5vw,5rem);line-height:.92;letter-spacing:-.02em;margin-bottom:20px;color:var(--white);}
+.sec-sub{font-size:.92rem;color:var(--muted);line-height:1.75;max-width:480px;}
+
+/* CONDITIONS */
+#conditions{background:var(--bg2);}
+.cond-header{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:end;margin-bottom:72px;}
+.cond-header-right{color:var(--muted);font-size:.88rem;line-height:1.8;padding-left:40px;border-left:2px solid rgba(220,95,0,.3);}
+.cond-header-right strong{color:var(--white);}
+.cond-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;}
+.cond-card{position:relative;overflow:hidden;padding:48px 40px;background:var(--bg3);transition:background .4s;}
+.cond-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--red),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.25,.46,.45,.94);}
+.cond-card:hover::before{transform:scaleX(1);}
+.cond-card:hover{background:var(--bg4);}
+.cond-card.wide{grid-column:span 2;}
+.cond-card.var-a{background:linear-gradient(145deg,#111,#1a1111);}
+.cond-card.var-c{background:var(--bg3);}
+.cond-card.var-d{background:linear-gradient(145deg,#111118,#0d0d18);}
+.cond-ghost{position:absolute;bottom:-14px;right:20px;font-family:'Syne',sans-serif;font-size:8rem;font-weight:800;color:rgba(220,95,0,.06);line-height:1;pointer-events:none;transition:color .4s;}
+.cond-card:hover .cond-ghost{color:rgba(220,95,0,.12);}
+.cond-icon{width:52px;height:52px;border-radius:50%;background:rgba(220,95,0,.1);border:1px solid rgba(220,95,0,.25);display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:background .3s,transform .4s;color:var(--orange);}
+.cond-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.cond-card:hover .cond-icon{background:rgba(220,95,0,.18);border-color:rgba(220,95,0,.45);transform:scale(1.08) rotate(-3deg);}
+.cond-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white);margin-bottom:12px;letter-spacing:-.01em;}
+.cond-title em{color:var(--orange);font-style:normal;}
+.cond-desc{font-size:.87rem;color:var(--muted);line-height:1.8;max-width:420px;}
+.cond-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+.cond-tag{font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(220,95,0,.28);color:var(--orange);background:rgba(220,95,0,.08);}
+.cond-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,var(--red),var(--orange));transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.25,.46,.45,.94);}
+.cond-card:hover::before{transform:scaleX(1);}
+.cond-card:hover{background:var(--bg2);}
+.cond-card.wide{grid-column:span 2;}
+.cond-card.var-a{background:linear-gradient(145deg,#d8dfe8,#c8d4e0);}
+.cond-card.var-c{background:var(--bg2);}
+.cond-card.var-d{background:linear-gradient(145deg,#ddd8cd,#d3cec2);}
+.cond-ghost{position:absolute;bottom:-14px;right:20px;font-family:'Syne',sans-serif;font-size:8rem;font-weight:800;color:rgba(207,10,10,.06);line-height:1;pointer-events:none;transition:color .4s;}
+.cond-card:hover .cond-ghost{color:rgba(207,10,10,.11);}
+.cond-icon{width:52px;height:52px;border-radius:50%;background:rgba(207,10,10,.07);border:1px solid rgba(207,10,10,.18);display:flex;align-items:center;justify-content:center;margin-bottom:22px;transition:background .3s,transform .4s;color:var(--red);}
+.cond-icon svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.cond-card:hover .cond-icon{background:rgba(207,10,10,.07);transform:scale(1.08) rotate(-3deg);}
+.cond-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--black);margin-bottom:12px;letter-spacing:-.01em;}
+.cond-title em{color:var(--red);font-style:normal;}
+.cond-desc{font-size:.87rem;color:var(--muted);line-height:1.8;max-width:420px;}
+.cond-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:20px;}
+.cond-tag{font-size:.58rem;letter-spacing:.13em;text-transform:uppercase;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid rgba(207,10,10,.22);color:var(--red);background:rgba(207,10,10,.06);}
+
+/* PROCESS */
+#process{background:var(--bg);padding:80px 52px;}
+.process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin-top:52px;}
+.p-step{padding:40px 28px;background:var(--bg3);border:1px solid rgba(220,95,0,.1);position:relative;transition:background .4s,border-color .4s;}
+.p-step:hover{background:var(--bg4);border-color:rgba(220,95,0,.3);}
+.p-step:not(:last-child)::after{content:'→';position:absolute;right:-12px;top:50%;transform:translateY(-50%);font-size:.9rem;color:rgba(220,95,0,.4);z-index:1;}
+.p-step-num{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(207,10,10,.35);display:flex;align-items:center;justify-content:center;font-family:'Syne',sans-serif;font-weight:800;font-size:.88rem;color:var(--red);margin-bottom:18px;background:rgba(207,10,10,.1);transition:background .3s,border-color .3s;}
+.p-step:hover .p-step-num{background:rgba(207,10,10,.2);border-color:rgba(207,10,10,.6);}
+.p-step-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--white);margin-bottom:8px;}
+.p-step-desc{font-size:.82rem;color:var(--muted);line-height:1.7;}
+
+/* FORM */
+#troc-form{background:var(--bg2);}
+.form-layout{display:grid;grid-template-columns:1fr 1.1fr;gap:72px;align-items:start;}
+.form-left-sticky{position:sticky;top:100px;}
+.form-guarantee{display:flex;flex-direction:column;gap:14px;margin-top:36px;}
+.fg-item{display:flex;align-items:flex-start;gap:14px;padding:16px 18px;border:1px solid rgba(220,95,0,.15);background:rgba(255,255,255,.04);backdrop-filter:blur(6px);border-radius:var(--rad);transition:border-color .3s,background .3s;}
+.fg-item:hover{border-color:rgba(220,95,0,.35);background:rgba(255,255,255,.07);}
+.fg-ico{width:36px;height:36px;border-radius:50%;background:rgba(207,10,10,.12);border:1px solid rgba(207,10,10,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--red);transition:background .25s;}
+.fg-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.fg-item:hover .fg-ico{background:rgba(207,10,10,.22);}
+.fg-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.84rem;color:var(--white);margin-bottom:2px;}
+.fg-desc{font-size:.77rem;color:var(--muted);line-height:1.6;}
+
+.form-box{background:rgba(255,255,255,.04);backdrop-filter:blur(12px);border:1px solid rgba(220,95,0,.2);border-radius:8px;padding:44px;}
+.form-box h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.5rem;color:var(--white);margin-bottom:6px;}
+.form-hint{font-size:.82rem;color:var(--muted);margin-bottom:32px;line-height:1.6;}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.field{display:flex;flex-direction:column;gap:7px;}
+.field.full{grid-column:1/-1;}
+.field label{font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);font-weight:700;}
+.field input,.field select,.field textarea{background:rgba(255,255,255,.06);border:1px solid rgba(220,95,0,.22);color:var(--white);padding:13px 16px;font-family:'Inter',sans-serif;font-size:.88rem;outline:none;border-radius:var(--rad);transition:border-color .25s,box-shadow .25s;width:100%;-webkit-appearance:none;}
+.field input::placeholder,.field textarea::placeholder{color:rgba(255,255,255,.25);}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(220,95,0,.15);}
+.field select{cursor:pointer;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%23DC5F00' d='M5 6L0 0h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:34px;}
+.field textarea{resize:vertical;min-height:96px;}
+.field select option{background:#1a1a1a;color:var(--white);}
+
+/* STATE RADIO CARDS */
+.state-sel{grid-column:1/-1;}
+.state-opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+.sopt{position:relative;}
+.sopt input[type="radio"]{position:absolute;opacity:0;pointer-events:none;}
+.sopt label{display:flex;flex-direction:column;align-items:center;gap:7px;padding:14px 8px;border:1px solid rgba(220,95,0,.2);border-radius:var(--rad);cursor:pointer;transition:all .22s;background:rgba(255,255,255,.04);text-align:center;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:rgba(255,255,255,.4);}
+.sopt-ico{width:32px;height:32px;border-radius:50%;background:rgba(220,95,0,.1);border:1px solid rgba(220,95,0,.2);display:flex;align-items:center;justify-content:center;color:var(--orange);transition:background .2s,transform .25s;}
+.sopt-ico svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;}
+.sopt input:checked + label{border-color:var(--orange);background:rgba(220,95,0,.12);color:var(--orange);box-shadow:0 0 0 3px rgba(220,95,0,.12);}
+.sopt input:checked + label .sopt-ico{background:rgba(220,95,0,.22);border-color:rgba(220,95,0,.5);transform:scale(1.1);}
+.sopt label:hover{border-color:rgba(220,95,0,.4);color:var(--orange);}
+
+.submit-btn{grid-column:1/-1;padding:17px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;border:none;cursor:pointer;border-radius:var(--rad);display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .25s,box-shadow .3s;box-shadow:0 4px 24px rgba(37,211,102,.22);}
+.submit-btn svg{width:18px;height:18px;fill:currentColor;flex-shrink:0;}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 32px rgba(37,211,102,.38);}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);}
+.reveal-l{opacity:0;transform:translateX(-36px);}
+.reveal-r{opacity:0;transform:translateX(36px);}
+
+/* FOOTER */
+footer{background:var(--bg2);border-top:1px solid rgba(220,95,0,.12);padding:72px 52px 36px;content-visibility:auto;contain-intrinsic-size:0 480px;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;margin-bottom:56px;max-width:1200px;margin-left:auto;margin-right:auto;}
+.fb-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;}
+.fb-name .s{color:var(--red);}.fb-name .b{color:var(--orange);}
+.footer-brand p{font-size:.82rem;color:var(--muted);line-height:1.75;max-width:270px;margin-bottom:22px;margin-top:10px;}
+.socials{display:flex;gap:9px;}
+.soc-btn{width:36px;height:36px;border-radius:3px;background:var(--bg3);border:1px solid rgba(220,95,0,.2);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--orange);transition:background .25s,border-color .25s,transform .2s;}
+.soc-btn svg{width:16px;height:16px;fill:currentColor;}
+.soc-btn:hover{background:var(--orange);border-color:var(--orange);color:#fff;transform:translateY(-2px);}
+.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--white);margin-bottom:18px;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.footer-col ul li a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .3s;}
+.footer-col ul li a:hover{color:var(--orange);}
+.fct{display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--muted);margin-bottom:10px;}
+.fct a{color:var(--muted);text-decoration:none;transition:color .3s;}
+.fct a:hover{color:var(--orange);}
+.fct-icon{width:30px;height:30px;border-radius:3px;background:rgba(220,95,0,.08);border:1px solid rgba(220,95,0,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--orange);}
+.fct-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:center;max-width:1200px;margin-left:auto;margin-right:auto;}
+.map-frame{height:200px;border-radius:4px;overflow:hidden;border:1px solid rgba(220,95,0,.2);background:var(--bg3);display:flex;align-items:center;justify-content:center;text-align:center;}
+.map-info h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--white);margin-bottom:10px;}
+.map-info p{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+.map-info small{font-size:.75rem;color:rgba(255,255,255,.25);}
+.footer-bar{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:28px;border-top:1px solid rgba(220,95,0,.1);}
+.fcopy{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.22);}
+.fcopy span{color:var(--orange);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1100px){
+  nav{padding:0 32px;}
+  section{padding:80px 32px;}
+  #process{padding:64px 32px;}
+}
+@media(max-width:960px){
+  nav{padding:0 22px;}
+  .nav-links,.nav-cta{display:none;}
+  .nav-burger{display:flex;}
+  .nav-links.mob-open{display:flex;}
+  section{padding:72px 22px;}
+  #process{padding:60px 22px;}
+  .cond-header{grid-template-columns:1fr;gap:24px;}
+  .cond-header-right{padding-left:0;border-left:none;padding-top:16px;border-top:1px solid rgba(220,95,0,.15);}
+  .cond-grid{grid-template-columns:1fr;}
+  .cond-card.wide{grid-column:span 1;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .p-step::after{display:none;}
+  .form-layout{grid-template-columns:1fr;gap:40px;}
+  .form-left-sticky{position:static;}
+  .form-box{padding:28px;}
+  .form-grid{grid-template-columns:1fr;}
+  .state-opts{grid-template-columns:repeat(2,1fr);}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
+  .map-wrap{grid-template-columns:1fr;}
+}
+@media(max-width:680px){
+  .sec-title{font-size:clamp(2rem,8vw,3rem);}
+  .hero-title{font-size:clamp(2.8rem,9vw,4.5rem);}
+  .hero-actions{flex-direction:column;align-items:center;}
+  .hero-actions a{width:100%;max-width:320px;justify-content:center;}
+  .cond-card{padding:32px 24px;}
+  .form-box{padding:22px 18px;}
+  /* Hide floating phones on small screens to avoid clutter */
+  #troc-hero [style*="position:absolute;right:8%"]{display:none!important;}
+}
+@media(max-width:560px){
+  nav{height:60px;}
+  section{padding:56px 16px;}
+  #process{padding:48px 16px;}
+  .process-steps{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+  .footer-bar{flex-direction:column;align-items:center;text-align:center;gap:6px;}
+  .state-opts{grid-template-columns:repeat(2,1fr);}
+  .map-frame{height:180px;}
+  .strip-item{font-size:.62rem;padding:0 22px;}
+  .form-guarantee{gap:10px;}
+}
+@media(max-width:380px){
+  .hero-title{font-size:clamp(2.4rem,10vw,3rem);}
+  .btn-primary,.btn-outline,.btn-wa-lg{font-size:.68rem;padding:13px 18px;}
+}
+</style>
+</head>
+<body>
+
+<div class="cur-dot" id="cur-dot"></div>
+<div class="cur-ring" id="cur-ring"></div>
+
+<div id="loader">
+  <div class="ld-logo"><span class="s">SUCCESS</span> <span class="b">BUSINESS</span></div>
+  <div class="ld-track"><div class="ld-fill" id="ld-fill"></div></div>
+  <div class="ld-sub">Service Troc & Échange · Cotonou</div>
+</div>
+
+<nav id="main-nav">
+  <a href="index.html" class="nav-brand"><span class="s">SUCCESS</span><span class="b">&nbsp;BUSINESS</span></a>
+  <ul class="nav-links" id="nav-links">
+    <li><a href="index.html#prestations" onclick="closeMob()">Prestations</a></li>
+    <li><a href="index.html#catalogue" onclick="closeMob()">Catalogue</a></li>
+    <li><a href="index.html#vedettes" onclick="closeMob()">iPhones</a></li>
+    <li><a href="troc.html" class="active" onclick="closeMob()">Troc</a></li>
+  </ul>
+  <a href="https://wa.me/22996217922" target="_blank" rel="noopener" class="nav-cta">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.851L0 24l6.291-1.505A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+    WhatsApp
+  </a>
+  <button class="nav-burger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO SPLINE — Spline injecté lazily après load -->
+<section id="troc-hero">
+  <div class="spline-bg" id="spline-bg">
+    <div class="spline-ph-wrap" id="spline-ph"><span>Chargement scène 3D…</span></div>
+  </div>
+  <div class="hero-ov-top"></div>
+  <div class="hero-ov-bot"></div>
+  <div class="hero-ov-sides"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow" id="h-badge">🔄 Service Exclusif · Success Business</div>
+    <h1 class="hero-title" id="h-title">ÉCHANGEZ<br>AVEC <span class="accent">CONFIANCE</span><br><span class="light">.</span></h1>
+    <p class="hero-sub" id="h-sub">Votre ancien smartphone mérite mieux qu'un tiroir. Troquons-le contre l'appareil de vos rêves — estimation honnête, transaction le jour même.</p>
+    <div class="hero-actions" id="h-actions">
+      <a href="#troc-form" class="btn-primary">Démarrer mon échange →</a>
+      <a href="#conditions" class="btn-outline">Nos conditions</a>
+    </div>
+    <!-- AJOUT : image produit flottante hero troc -->
+    <div style="position:absolute;right:8%;bottom:12%;z-index:2;pointer-events:none;display:flex;gap:20px;align-items:flex-end;">
+      <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=140&q=80&auto=format&fit=crop" alt="iPhone" style="height:130px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.22));animation:floatHero 3.5s ease-in-out infinite;" loading="lazy">
+      <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=120&q=80&auto=format&fit=crop" alt="iPhone 16" style="height:155px;object-fit:contain;filter:drop-shadow(0 24px 50px rgba(207,10,10,.35));animation:floatHero 3s ease-in-out infinite .6s;" loading="lazy">
+    </div>
+  </div>
+  <div class="scroll-cue"><span>Défiler</span><div class="scroll-line"></div></div>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <div class="strip-item">TROC TRANSPARENT<span class="strip-dot"></span></div>
+    <div class="strip-item">ESTIMATION GRATUITE<span class="strip-dot"></span></div>
+    <div class="strip-item">SUCCESS BUSINESS<span class="strip-dot"></span></div>
+    <div class="strip-item">COTONOU BÉNIN<span class="strip-dot"></span></div>
+    <div class="strip-item">TOUTES MARQUES<span class="strip-dot"></span></div>
+    <div class="strip-item">TRANSACTION SÉCURISÉE<span class="strip-dot"></span></div>
+    <div class="strip-item">TROC TRANSPARENT<span class="strip-dot"></span></div>
+    <div class="strip-item">ESTIMATION GRATUITE<span class="strip-dot"></span></div>
+    <div class="strip-item">SUCCESS BUSINESS<span class="strip-dot"></span></div>
+    <div class="strip-item">COTONOU BÉNIN<span class="strip-dot"></span></div>
+    <div class="strip-item">TOUTES MARQUES<span class="strip-dot"></span></div>
+    <div class="strip-item">TRANSACTION SÉCURISÉE<span class="strip-dot"></span></div>
+  </div>
+</div>
+
+<!-- CONDITIONS -->
+<section id="conditions">
+  <div class="sec-inner">
+    <div class="cond-header">
+      <div class="reveal-l">
+        <div class="sec-label">Conditions d'échange</div>
+        <h2 class="sec-title">NOS RÈGLES<br>D'OR<span style="color:var(--orange)">.</span></h2>
+      </div>
+      <div class="cond-header-right reveal-r">
+        Chez Success Business, le troc n'est pas un pari. C'est un contrat de confiance. Chaque échange repose sur quatre piliers qui protègent aussi bien le client que notre réputation.<br><br>
+        <strong style="color:var(--white)">Ces conditions garantissent la meilleure offre pour votre appareil.</strong>
+      </div>
+    </div>
+    <div class="cond-grid">
+
+      <div class="cond-card var-a wide reveal" style="transition-delay:.05s">
+        <div class="cond-ghost">01</div>
+        <div class="cond-icon">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+        </div>
+        <div class="cond-title"><em>Provenance certifiée</em> Success Business</div>
+        <div class="cond-desc">L'idéal : l'appareil a été acheté directement chez nous. Nous connaissons son historique, son état d'origine — la reprise se fait au meilleur prix, sans surprise.</div>
+        <div class="cond-tags"><span class="cond-tag">Historique connu</span><span class="cond-tag">Reprise prioritaire</span><span class="cond-tag">Meilleure estimation</span></div>
+      </div>
+
+      <div class="cond-card reveal" style="transition-delay:.1s">
+        <div class="cond-ghost">02</div>
+        <div class="cond-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="cond-title">Référence de <em>confiance</em></div>
+        <div class="cond-desc">Si l'appareil ne vient pas de chez nous, une recommandation d'un tiers de confiance est acceptée. La communauté Success Business, c'est aussi un réseau de fiabilité.</div>
+        <div class="cond-tags"><span class="cond-tag">Réseau de confiance</span><span class="cond-tag">Recommandation</span></div>
+      </div>
+
+      <div class="cond-card var-c reveal" style="transition-delay:.15s">
+        <div class="cond-ghost">03</div>
+        <div class="cond-icon">
+          <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+        </div>
+        <div class="cond-title">Bon <em>état</em> général requis</div>
+        <div class="cond-desc">L'appareil doit être fonctionnel. Des traces légères d'usure sont acceptées. Des dommages matériels majeurs ou des problèmes logiciels sérieux impactent directement la valeur de reprise.</div>
+        <div class="cond-tags"><span class="cond-tag">Fonctionnel</span><span class="cond-tag">Pas de dégâts majeurs</span><span class="cond-tag">Logiciel stable</span></div>
+      </div>
+
+      <div class="cond-card var-d reveal" style="transition-delay:.2s">
+        <div class="cond-ghost">04</div>
+        <div class="cond-icon">
+          <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+        </div>
+        <div class="cond-title">Accord <em>financier</em> mutuel</div>
+        <div class="cond-desc">La valeur de reprise est établie selon l'état réel constaté. Si des dégradations importantes sont relevées, on en discute ouvertement. L'échange n'a lieu que si les deux parties sont satisfaites.</div>
+        <div class="cond-tags"><span class="cond-tag">Prix négocié ensemble</span><span class="cond-tag">Zéro arnaque</span><span class="cond-tag">Transparence totale</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="sec-inner">
+    <div class="reveal" style="text-align:center">
+      <div class="sec-label" style="justify-content:center">Comment ça marche</div>
+      <h2 class="sec-title" style="text-align:center;font-size:clamp(2rem,4vw,3.5rem)">4 ÉTAPES,<br>UN SEUL <span style="color:var(--red)">OBJECTIF.</span></h2>
+    </div>
+    <div class="process-steps reveal" style="transition-delay:.1s">
+      <div class="p-step"><div class="p-step-num">01</div><div class="p-step-title">Soumettez votre demande</div><div class="p-step-desc">Remplissez le formulaire avec les détails de votre appareil actuel et celui que vous désirez.</div></div>
+      <div class="p-step"><div class="p-step-num">02</div><div class="p-step-title">Réponse sous 30 min</div><div class="p-step-desc">Notre équipe vous contacte sur WhatsApp pour confirmer les détails et vous donner une estimation.</div></div>
+      <div class="p-step"><div class="p-step-num">03</div><div class="p-step-title">Vérification physique</div><div class="p-step-desc">Vous amenez l'appareil en boutique. Inspection complète, évaluation définitive et transparente.</div></div>
+      <div class="p-step"><div class="p-step-num">04</div><div class="p-step-title">Échange & départ heureux</div><div class="p-step-desc">Si les conditions conviennent, l'échange se fait sur place. Vous repartez avec votre nouvel appareil.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FORMULAIRE -->
+<section id="troc-form">
+  <div class="sec-inner">
+    <div class="form-layout">
+
+      <div class="form-left-sticky reveal-l">
+        <div class="sec-label">Formulaire</div>
+        <h2 class="sec-title" style="font-size:clamp(2rem,3.5vw,3.2rem)">INITIEZ VOTRE<br><span style="color:var(--red)">ÉCHANGE.</span></h2>
+        <p class="sec-sub">Complétez ce formulaire — vous serez redirigé vers notre WhatsApp Pro avec votre demande pré-formatée. Réponse garantie sous 30 minutes.</p>
+        <div class="form-guarantee">
+          <div class="fg-item">
+            <div class="fg-ico"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg></div>
+            <div><div class="fg-title">Données confidentielles</div><div class="fg-desc">Vos informations ne transitent que via WhatsApp. Aucun stockage tiers.</div></div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-ico"><svg viewBox="0 0 24 24"><polygon points="13,2 3,14 12,14 11,22 21,10 12,10"/></svg></div>
+            <div><div class="fg-title">Réponse ultra-rapide</div><div class="fg-desc">Notre équipe répond sous 30 minutes durant les heures d'ouverture.</div></div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-ico"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
+            <div><div class="fg-title">Sans engagement</div><div class="fg-desc">L'estimation est gratuite. L'échange n'a lieu que si vous êtes 100% satisfait.</div></div>
+          </div>
+          <div class="fg-item">
+            <div class="fg-ico"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div>
+            <div><div class="fg-title">Cotonou · Bénin</div><div class="fg-desc">7e Arr., Quartier Maro-Militaire. Livraison possible sous conditions.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reveal-r" style="transition-delay:.1s">
+        <div class="form-box">
+          <h3>Demande de Troc</h3>
+          <p class="form-hint">Tous les champs marqués * sont requis. Vous serez redirigé vers WhatsApp.</p>
+          <form id="troqueForm" onsubmit="submitTroque(event)">
+            <div class="form-grid">
+              <div class="field"><label>Prénom & Nom *</label><input type="text" id="f-nom" placeholder="Jean Koffi" required></div>
+              <div class="field"><label>Numéro WhatsApp *</label><input type="tel" id="f-phone" placeholder="+229 00 00 00 00" required></div>
+              <div class="field"><label>Votre appareil actuel *</label><input type="text" id="f-device" placeholder="Ex : iPhone 13 128Go" required></div>
+              <div class="field"><label>Appareil désiré *</label><input type="text" id="f-desire" placeholder="Ex : iPhone 15 Pro Max" required></div>
+
+              <!-- STATE CARDS avec SVG icons pro -->
+              <div class="field state-sel">
+                <label>État de votre appareil *</label>
+                <div class="state-opts">
+                  <div class="sopt">
+                    <input type="radio" name="etat" id="e1" value="Très bon état (comme neuf)" required>
+                    <label for="e1">
+                      <div class="sopt-ico">
+                        <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg>
+                      </div>
+                      Comme neuf
+                    </label>
+                  </div>
+                  <div class="sopt">
+                    <input type="radio" name="etat" id="e2" value="Bon état (légères traces)">
+                    <label for="e2">
+                      <div class="sopt-ico">
+                        <svg viewBox="0 0 24 24"><polyline points="20,6 9,17 4,12"/></svg>
+                      </div>
+                      Bon état
+                    </label>
+                  </div>
+                  <div class="sopt">
+                    <input type="radio" name="etat" id="e3" value="État correct (quelques rayures)">
+                    <label for="e3">
+                      <div class="sopt-ico">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="2.2"/></svg>
+                      </div>
+                      Correct
+                    </label>
+                  </div>
+                  <div class="sopt">
+                    <input type="radio" name="etat" id="e4" value="État moyen (abîmé mais fonctionnel)">
+                    <label for="e4">
+                      <div class="sopt-ico">
+                        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2.2"/></svg>
+                      </div>
+                      Abîmé
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field"><label>Ville / Quartier</label><input type="text" id="f-ville" placeholder="Ex : Cotonou, Cadjehoun"></div>
+              <div class="field">
+                <label>Provenance de l'appareil</label>
+                <select id="f-provenance">
+                  <option value="">Sélectionner...</option>
+                  <option>Acheté chez Success Business</option>
+                  <option>Recommandé par un proche de confiance</option>
+                  <option>Autre (préciser en notes)</option>
+                </select>
+              </div>
+              <div class="field full"><label>Notes complémentaires</label><textarea id="f-notes" placeholder="Décrivez votre appareil, accessoires inclus, défauts éventuels..."></textarea></div>
+              <button type="submit" class="submit-btn">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.851L0 24l6.291-1.505A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+                Envoyer ma demande sur WhatsApp →
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand reveal-l">
+      <div class="fb-name"><span class="s">SUCCESS</span> <span class="b">BUSINESS</span></div>
+      <p>Votre partenaire de confiance pour l'achat, la vente et l'échange de smartphones premium au Bénin.</p>
+      <div class="socials">
+        <a href="#" class="soc-btn" title="Facebook"><svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg></a>
+        <a href="#" class="soc-btn" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4.5"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" stroke="none"/></svg></a>
+        <a href="#" class="soc-btn" title="TikTok"><svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 106.32 6.33V8.67a8.17 8.17 0 004.79 1.54V6.75a4.85 4.85 0 01-1-.06z"/></svg></a>
+        <a href="https://wa.me/22996217922" target="_blank" rel="noopener" class="soc-btn" title="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.851L0 24l6.291-1.505A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="index.html">Accueil</a></li>
+        <li><a href="index.html#prestations">Nos Prestations</a></li>
+        <li><a href="index.html#catalogue">Catalogue</a></li>
+        <li><a href="index.html#vedettes">iPhones Vedettes</a></li>
+        <li><a href="index.html#avis">Avis Clients</a></li>
+        <li><a href="troc.html">Troquer mon téléphone</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#">Vente iPhone</a></li>
+        <li><a href="#">Vente Samsung</a></li>
+        <li><a href="troc.html">Troc / Échange</a></li>
+        <li><a href="#">iPad & Tablettes</a></li>
+        <li><a href="#">Montres Connectées</a></li>
+        <li><a href="#">Pré-commande</a></li>
+      </ul>
+    </div>
+    <div class="footer-col reveal-r">
+      <h4>Contact</h4>
+      <div class="fct"><div class="fct-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><span>Cotonou, Bénin</span></div>
+      <div class="fct"><div class="fct-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.9 13.6a19.79 19.79 0 01-3.07-8.67A2 2 0 012.82 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7 9.91a16 16 0 006 6l1.06-1.06a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><a href="tel:+22996217922">+229 96 21 79 22</a></div>
+      <div class="fct"><div class="fct-icon" style="color:#25D366;border-color:rgba(37,211,102,.2);background:rgba(37,211,102,.06)"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.851L0 24l6.291-1.505A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg></div><a href="https://wa.me/22996217922" target="_blank" rel="noopener">WhatsApp Pro</a></div>
+      <div class="fct"><div class="fct-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div><a href="/cdn-cgi/l/email-protection#a3d0d6c0c0c6d0d0c1d6d0cacdc6d0d0c1c6cdcacde3c4cec2cacf8dc0ccce"><span class="__cf_email__" data-cfemail="aedddbcdcdcbddddccdbddc7c0cbddddcccbc0c7c0eec9c3cfc7c280cdc1c3">[email&#160;protected]</span></a></div>
+    </div>
+  </div>
+  <div class="map-wrap reveal">
+    <div class="map-frame" style="height:220px;overflow:hidden;border-radius:6px;">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.055!2d2.4246981!3d6.3640833!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1023559dbc7134b3%3A0xfb12b537c394439b!2sSUCCESS%20BUSINESS!5e0!3m2!1sfr!2sbj!4v1700000000000" width="100%" height="100%" style="border:0;filter:grayscale(40%) contrast(1.05) sepia(10%);" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div class="map-info">
+      <h3>Venez nous rendre visite</h3>
+      <p>Notre boutique est ouverte du lundi au samedi. Contactez-nous via WhatsApp pour toute demande de troc — réponse garantie sous 30 minutes.</p>
+      <div style="display:flex;flex-direction:column;gap:6px;margin-top:14px;">
+        <div class="fct"><div class="fct-icon"><svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/><circle cx="12" cy="9" r="2.5"/></svg></div><span>Cotonou, Bénin · <a href="https://www.google.com/maps/place/SUCCESS+BUSINESS/@6.3640833,2.4246981,17z" target="_blank" rel="noopener" style="color:var(--orange);text-decoration:none;">Ouvrir dans Maps →</a></span></div>
+        <div class="fct"><div class="fct-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.9 13.6a19.79 19.79 0 01-3.07-8.67A2 2 0 012.82 3h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L7 9.91a16 16 0 006 6l1.06-1.06a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></div><a href="tel:+22996217922" style="color:var(--muted);text-decoration:none;">+229 96 21 79 22</a></div>
+        <small style="color:rgba(255,255,255,.28);">🕗 Lun – Sam : 8h00 – 20h00 &nbsp;·&nbsp; 🕐 Dimanche : Sur rendez-vous</small>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bar">
+    <span class="fcopy">© 2025 <span>Success Business</span>. Tous droits réservés.</span>
+    <span class="fcopy">Site conçu par <span>KEDYS Agency</span></span>
+  </div>
+</footer>
+
+<!-- SCRIPTS EN BAS -->
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
+<script>
+/* CURSOR */
+const dot=document.getElementById('cur-dot'),ring=document.getElementById('cur-ring');
+let mx=0,my=0,rx=0,ry=0;
+window.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.transform=`translate(${mx-3}px,${my-3}px)`;});
+(function lr(){rx+=(mx-rx)*.45;ry+=(my-ry)*.45;ring.style.transform=`translate(${rx-15}px,${ry-15}px)`;requestAnimationFrame(lr);})();
+document.querySelectorAll('a,button,.cond-card,.p-step,.fg-item').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ring.style.width='54px';ring.style.height='54px';});
+  el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';});
+});
+
+/* NAV */
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-nav').style.borderBottomColor=window.scrollY>50?'rgba(207,10,10,.22)':'rgba(207,10,10,.12)';
+},{passive:true});
+function toggleMob(){document.getElementById('nav-links').classList.toggle('mob-open');}
+function closeMob(){document.getElementById('nav-links').classList.remove('mob-open');}
+
+/* WHATSAPP */
+function submitTroque(e){
+  e.preventDefault();
+  const nom=document.getElementById('f-nom').value;
+  const phone=document.getElementById('f-phone').value;
+  const device=document.getElementById('f-device').value;
+  const desire=document.getElementById('f-desire').value;
+  const ville=document.getElementById('f-ville').value;
+  const prov=document.getElementById('f-provenance').value;
+  const notes=document.getElementById('f-notes').value;
+  const etatEl=document.querySelector('input[name="etat"]:checked');
+  const etat=etatEl?etatEl.value:'Non précisé';
+  const msg=`🔄 *DEMANDE DE TROC — SUCCESS BUSINESS*\n\n👤 *Client :* ${nom}\n📱 *WhatsApp :* ${phone}\n📍 *Ville :* ${ville||'Non précisé'}\n\n📦 *Appareil à troquer :* ${device}\n🔍 *État :* ${etat}\n🏷️ *Provenance :* ${prov||'Non précisé'}\n\n🎯 *Appareil désiré :* ${desire}\n\n📝 *Notes :*\n${notes||'Aucune'}\n\n---\n_Envoyé depuis troc.successbusiness.bj_`;
+  window.open(`https://wa.me/22996217922?text=${encodeURIComponent(msg)}`,'_blank','noopener');
+}
+
+/* LENIS + GSAP */
+gsap.registerPlugin(ScrollTrigger);
+const lenis=new Lenis({duration:1.5,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true,wheelMultiplier:.9,touchMultiplier:1.2});
+(function raf(t){lenis.raf(t);requestAnimationFrame(raf);})(0);
+lenis.on('scroll',ScrollTrigger.update);
+gsap.ticker.add(t=>lenis.raf(t*1000));
+gsap.ticker.lagSmoothing(0);
+
+/* LOADER + SPLINE LAZY */
+window.addEventListener('load',()=>{
+  const ph=document.getElementById('spline-ph');
+  const sv=document.createElement('spline-viewer');
+  sv.setAttribute('url','https://prod.spline.design/q9sB9d9eT2kwRqWQ/scene.splinecode');
+  sv.setAttribute('loading-anim-type','spinner-small-dark');
+  sv.style.cssText='position:absolute;inset:0;width:100%;height:100%;';
+  document.getElementById('spline-bg').prepend(sv);
+  sv.addEventListener('load',()=>{if(ph)ph.remove();});
+  setTimeout(()=>{if(ph&&ph.parentNode)ph.remove();},5000);
+
+  const tl=gsap.timeline();
+  tl.to('#loader .ld-logo',{opacity:1,y:0,duration:.9,ease:'power3.out'})
+    .to('#loader .ld-sub',{opacity:1,duration:.5},'-=.4')
+    .to('#ld-fill',{width:'100%',duration:1.6,ease:'power2.inOut'},'-=.3')
+    .to('#loader',{yPercent:-100,duration:1.3,ease:'expo.inOut',delay:.15})
+    .set('#loader',{display:'none'})
+    .to('#h-badge',{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.6')
+    .to('#h-title',{opacity:1,y:0,duration:1.4,ease:'expo.out'},'-=.7')
+    .to('#h-sub',{opacity:1,duration:.9,ease:'power2.out'},'-=1')
+    .to('#h-actions',{opacity:1,y:0,duration:.9,ease:'power3.out'},'-=.7');
+});
+
+/* REVEAL */
+const revObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target,d=parseFloat(el.style.transitionDelay||0)*1000;
+    setTimeout(()=>gsap.to(el,{opacity:1,y:0,x:0,duration:1.1,ease:'power3.out'}),d);
+    revObs.unobserve(el);
+  });
+},{threshold:.08,rootMargin:'-5% 0px'});
+document.querySelectorAll('.reveal,.reveal-l,.reveal-r').forEach(el=>revObs.observe(el));
+
+/* CARD TILT */
+document.querySelectorAll('.cond-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    gsap.to(c,{rotateY:((e.clientX-r.left)/r.width-.5)*8,rotateX:-(((e.clientY-r.top)/r.height-.5)*8),duration:.35,ease:'power2.out',transformPerspective:900});
+  });
+  c.addEventListener('mouseleave',()=>gsap.to(c,{rotateY:0,rotateX:0,duration:.6,ease:'power3.out'}));
+});
+
+/* MAGNETIC */
+document.querySelectorAll('.btn-primary,.btn-outline,.btn-wa-lg,.nav-cta,.submit-btn').forEach(btn=>{
+  btn.addEventListener('mousemove',e=>{
+    const r=btn.getBoundingClientRect();
+    btn.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.18}px)`;
+  });
+  btn.addEventListener('mouseleave',()=>{
+    btn.style.transition='transform .5s cubic-bezier(.25,.46,.45,.94)';
+    btn.style.transform='';
+    setTimeout(()=>btn.style.transition='',500);
+  });
+});
+
+/* SMOOTH ANCHOR */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();lenis.scrollTo(t,{offset:-70,duration:1.4});}
+  });
+});
+
+
+
+/* ══════════════════════════════
+   AJOUT — éclairage dynamique sur cond-cards (pseudo-sweep)
+   ══════════════════════════════ */
+document.querySelectorAll('.cond-card').forEach(card=>{
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=((e.clientX-r.left)/r.width*100).toFixed(1);
+    const y=((e.clientY-r.top)/r.height*100).toFixed(1);
+    card.style.background=`radial-gradient(ellipse 55% 55% at ${x}% ${y}%,rgba(207,10,10,.14),transparent 70%), ${card.dataset.origBg||'var(--bg3)'}`;
+  });
+  card.addEventListener('mouseleave',()=>{
+    card.style.background=card.dataset.origBg||'var(--bg3)';
+  });
+  // Stocker la couleur d'origine
+  card.dataset.origBg=getComputedStyle(card).background;
+});
+
+/* ══════════════════════════════
+   AJOUT — floating continu sur p-steps
+   ══════════════════════════════ */
+document.querySelectorAll('.p-step').forEach((step,i)=>{
+  gsap.to(step,{y:'-=5',duration:2+i*.2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:i*.3});
+});
+
+/* ══════════════════════════════
+   AJOUT — rotation 3D au scroll sur icônes cond-cards
+   ══════════════════════════════ */
+gsap.utils.toArray('.cond-icon').forEach(icon=>{
+  gsap.fromTo(icon,{rotateY:0},{
+    rotateY:360,duration:1.1,ease:'power2.inOut',transformPerspective:600,
+    scrollTrigger:{trigger:icon,start:'top 88%',once:true}
+  });
+});
+
+/* ══════════════════════════════
+   AJOUT — ombres renforcées sur hover fg-items
+   ══════════════════════════════ */
+document.querySelectorAll('.fg-item').forEach(item=>{
+  item.addEventListener('mouseenter',()=>gsap.to(item,{y:-4,boxShadow:'0 12px 32px rgba(207,10,10,.14)',duration:.35,ease:'power2.out'}));
+  item.addEventListener('mouseleave',()=>gsap.to(item,{y:0,boxShadow:'',duration:.45,ease:'power3.out'}));
+});
+
+</script>
+</body>
+</html>
