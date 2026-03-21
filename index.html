@@ -11,15 +11,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
 <link rel="dns-prefetch" href="https://unpkg.com">
-<link rel="dns-prefetch" href="https://prod.spline.design">
+<link rel="dns-prefetch" href="https://images.unsplash.com">
 
 <!-- ② FONTS: display=swap → texte visible instantanément, police appliquée sans FOIT -->
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-<!-- ③ Spline viewer: type=module = auto-différé, jamais bloquant -->
-<script type="module" src="https://unpkg.com/@splinetool/viewer@1.9.92/build/spline-viewer.js"></script>
-
 <!-- ④ GSAP + Lenis → déplacés en BAS du <body> : gain LCP ~500-700ms -->
+<meta name="theme-color" content="#EEEEEE">
+<!-- ⑤ PERF: preload hero font weights -->
+<link rel="preload" href="https://fonts.gstatic.com/s/syne/v22/8vIS7w4qzmVxsWxjBZRjr0FKM_04uQ.woff2" as="font" type="font/woff2" crossorigin>
 
 <style>
 :root{
@@ -32,7 +32,16 @@
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
 html{overflow-x:hidden;scroll-behavior:auto;}
-body{background:var(--bg);color:var(--black);font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;}
+body{background:var(--bg);color:var(--black);font-family:'Inter',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;touch-action:pan-y;}
+/* PERF: reduce motion for users who prefer it */
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important;}}
+/* Tap targets ≥ 44px for mobile */
+a,button,.nav-cta,.btn-primary,.btn-outline,.btn-wa,.btn-wa-lg{min-height:44px;}
+/* Prevent font size inflation on iOS */
+html{-webkit-text-size-adjust:100%;}
+/* Safe area insets (notch/dynamic island) */
+body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);}
+nav{padding-left:max(52px,env(safe-area-inset-left));padding-right:max(52px,env(safe-area-inset-right));}
 ::-webkit-scrollbar{width:2px;}
 ::-webkit-scrollbar-track{background:var(--bg2);}
 ::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px;}
@@ -60,19 +69,48 @@ body{background:var(--bg);color:var(--black);font-family:'Inter',sans-serif;over
 .ld-sub{font-size:.5rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(0,0,0,.4);opacity:0;}
 
 /* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:0 52px;height:70px;background:rgba(238,238,238,0.18);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(207,10,10,.1);transition:border-color .4s;}
-.nav-brand{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:800;letter-spacing:.06em;text-decoration:none;display:flex;align-items:center;gap:8px;}
-.nav-brand .s{color:var(--red);}.nav-brand .b{color:var(--black);}
-.nav-links{display:flex;align-items:center;gap:30px;list-style:none;}
-.nav-links a{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;color:rgba(0,0,0,.55);text-decoration:none;transition:color .25s;}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:rgba(238,238,238,0.92);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(207,10,10,.12);transition:background .4s,border-color .4s,box-shadow .4s;}
+nav.scrolled{background:rgba(238,238,238,0.98);box-shadow:0 2px 24px rgba(0,0,0,.06);border-bottom-color:rgba(207,10,10,.22);}
+/* Logo area */
+.nav-brand{text-decoration:none;display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.nav-logo-img{height:40px;width:40px;object-fit:contain;border-radius:4px;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1;}
+.nav-logo-name{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--black);text-transform:uppercase;}
+.nav-logo-name span{color:var(--red);}
+.nav-logo-initials{font-family:'Syne',sans-serif;font-size:.48rem;font-weight:700;letter-spacing:.35em;color:var(--orange);text-transform:uppercase;margin-top:1px;}
+/* Nav links */
+.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
+.nav-links a{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(0,0,0,.5);text-decoration:none;transition:color .25s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--red);transition:width .3s;}
 .nav-links a:hover{color:var(--red);}
-.nav-cta{background:var(--red);color:#fff;padding:10px 22px;border-radius:4px;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:background .3s;}
+.nav-links a:hover::after{width:100%;}
+/* CTA */
+.nav-cta{background:var(--red);color:#fff;padding:10px 20px;border-radius:4px;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:background .3s,transform .2s;flex-shrink:0;min-height:40px;}
 .nav-cta svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
-.nav-cta:hover{background:var(--black);}
-.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:4px;}
-.nav-burger span{display:block;width:22px;height:1.5px;background:var(--red);transition:.3s;}
-.nav-links.mob-open{display:flex;flex-direction:column;position:fixed;inset:0;background:var(--bg);z-index:790;align-items:center;justify-content:center;gap:32px;}
-.nav-links.mob-open a{font-size:1.4rem;letter-spacing:.1em;}
+.nav-cta:hover{background:var(--black);transform:translateY(-1px);}
+/* Burger */
+.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;padding:8px;width:40px;height:40px;}
+.nav-burger span{display:block;width:22px;height:2px;background:var(--black);transition:transform .35s,opacity .25s,width .25s;border-radius:2px;}
+.nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.nav-burger.open span:nth-child(2){opacity:0;width:0;}
+.nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+/* Mobile menu */
+.nav-links.mob-open{display:flex;flex-direction:column;position:fixed;top:72px;inset-inline:0;bottom:0;background:var(--bg);z-index:790;align-items:center;justify-content:center;gap:28px;padding:32px 24px;}
+.nav-links.mob-open a{font-size:1.3rem;letter-spacing:.08em;color:var(--black);}
+.nav-links.mob-open a:hover{color:var(--red);}
+.nav-links.mob-open a::after{display:none;}
+/* Mobile CTA inside menu */
+.mob-cta-wrap{display:none;}
+.nav-links.mob-open ~ .mob-cta-wrap{display:none;}
+@media(max-width:960px){
+  nav{padding:0 20px;height:64px;}
+  .nav-links:not(.mob-open){display:none;}
+  .nav-cta{display:none;}
+  .nav-burger{display:flex;}
+  .nav-links.mob-open{top:64px;}
+  .nav-links.mob-open .mob-cta{display:inline-flex;margin-top:16px;background:var(--red);color:#fff;padding:14px 32px;border-radius:4px;font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;align-items:center;gap:8px;}
+  .nav-logo-img{height:34px;width:34px;}
+}
 
 /* ── HERO ── */
 #hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:70px 52px 60px;}
@@ -95,37 +133,27 @@ nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:cen
 .hs-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--black);line-height:1;letter-spacing:-.03em;}
 .hs-lbl{font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(0,0,0,.4);margin-top:4px;}
 
-/* ── CSS PHONE MOCKUP — remplace les emojis 📱 ── */
+/* ── PHONE STACK — vraies images iPhone ── */
 .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;opacity:0;}
-.phone-stack{position:relative;width:320px;height:480px;}
-.phone-card{position:absolute;width:210px;height:395px;border-radius:30px;border:1px solid rgba(207,10,10,.2);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.12);transition:transform .5s;}
-.phone-card:nth-child(1){left:0;top:35px;transform:rotate(-8deg);z-index:1;background:linear-gradient(145deg,#ddd8ce,#ccc7bc);}
-.phone-card:nth-child(2){left:50%;transform:translateX(-50%);top:0;z-index:3;background:linear-gradient(145deg,#bccfe8,#8FABD4);border-color:rgba(207,10,10,.45);box-shadow:0 0 50px rgba(207,10,10,.18),0 24px 60px rgba(0,0,0,.1);}
-.phone-card:nth-child(3){right:0;top:35px;transform:rotate(8deg);z-index:1;background:linear-gradient(145deg,#ddd8ce,#ccc7bc);}
-/* Dynamic Island */
-.pm-di{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:58px;height:11px;background:rgba(0,0,0,.82);border-radius:20px;z-index:2;}
-/* Screen */
-.pm-screen{position:absolute;inset:34px 9px 13px;border-radius:20px;background:linear-gradient(155deg,#182840,#0a1a2e);padding:10px 9px;display:flex;flex-direction:column;gap:5px;overflow:hidden;}
-.pm-row{height:4px;background:rgba(255,255,255,.12);border-radius:2px;}
-.pm-row.s{width:60%;}
-.pm-row.xs{width:38%;}
-.pm-apps{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;}
-.pm-app{width:22px;height:22px;border-radius:6px;background:rgba(255,255,255,.07);}
-.pm-wave{position:absolute;bottom:0;left:0;right:0;height:44px;background:linear-gradient(to top,rgba(207,10,10,.12),transparent);}
-/* Side buttons */
-.pm-btn-r{position:absolute;right:-2px;top:62px;width:2px;height:30px;background:rgba(0,0,0,.25);border-radius:0 2px 2px 0;}
-.pm-btn-l1{position:absolute;left:-2px;top:52px;width:2px;height:18px;background:rgba(0,0,0,.2);border-radius:2px 0 0 2px;}
-.pm-btn-l2{position:absolute;left:-2px;top:76px;width:2px;height:18px;background:rgba(0,0,0,.2);border-radius:2px 0 0 2px;}
-/* Home indicator */
-.pm-home{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:44px;height:3px;background:rgba(0,0,0,.18);border-radius:2px;}
+.phone-stack{position:relative;width:320px;height:500px;}
+.phone-card{position:absolute;width:200px;height:390px;border-radius:32px;border:1.5px solid rgba(207,10,10,.25);overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.16);transition:transform .5s;}
+.phone-card:nth-child(1){left:0;top:40px;transform:rotate(-8deg);z-index:1;}
+.phone-card:nth-child(2){left:50%;transform:translateX(-50%);top:0;z-index:3;border-color:rgba(207,10,10,.55);box-shadow:0 0 60px rgba(207,10,10,.22),0 28px 70px rgba(0,0,0,.18);}
+.phone-card:nth-child(3){right:0;top:40px;transform:rotate(8deg);z-index:1;}
+.phone-real-img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;}
+/* Float animation individuelle */
+@keyframes floatA{0%,100%{transform:rotate(-8deg) translateY(0);}50%{transform:rotate(-8deg) translateY(-10px);}}
+@keyframes floatB{0%,100%{transform:translateX(-50%) translateY(0);}50%{transform:translateX(-50%) translateY(-14px);}}
+@keyframes floatC{0%,100%{transform:rotate(8deg) translateY(0);}50%{transform:rotate(8deg) translateY(-10px);}}
+.phone-card:nth-child(1){animation:floatA 3.8s ease-in-out infinite;}
+.phone-card:nth-child(2){animation:floatB 3.2s ease-in-out infinite;}
+.phone-card:nth-child(3){animation:floatC 4.2s ease-in-out infinite .4s;}
 /* Label */
-.phone-lbl{position:absolute;bottom:18px;left:0;right:0;text-align:center;font-size:.58rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700;z-index:3;}
-.phone-card:nth-child(2) .phone-lbl{color:rgba(255,255,255,.8);}
-.phone-card:nth-child(1) .phone-lbl,.phone-card:nth-child(3) .phone-lbl{color:rgba(0,0,0,.3);}
+.phone-lbl{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;z-index:3;padding:8px 4px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);color:rgba(255,255,255,.9);}
 /* Tags */
-.hero-tag{position:absolute;background:rgba(207,10,10,.9);color:#fff;padding:5px 12px;border-radius:3px;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;}
+.hero-tag{position:absolute;background:rgba(207,10,10,.9);color:#fff;padding:5px 12px;border-radius:3px;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px);}
 .hero-tag.t1{top:8%;right:-5px;transform:rotate(3deg);}
-.hero-tag.t2{bottom:14%;left:-5px;transform:rotate(-2deg);background:rgba(0,0,0,0.72);}
+.hero-tag.t2{bottom:14%;left:-5px;transform:rotate(-2deg);background:rgba(0,0,0,0.75);}
 
 /* ── STRIP ── */
 .strip{background:var(--red);padding:18px 0;overflow:hidden;}
@@ -241,14 +269,50 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 .fcopy{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(0,0,0,.3);}
 .fcopy span{color:var(--red);}
 
-/* ── SPLINE ── */
-#spline-scene{width:100%;height:100vh;position:relative;overflow:hidden;background:var(--bg);}
-#spline-scene spline-viewer{position:absolute;inset:0;width:100%;height:100%;}
-.scroll-hint{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;z-index:10;pointer-events:none;animation:fadeHint 3s ease-in-out 2s both;}
-@keyframes fadeHint{0%{opacity:0;transform:translateX(-50%) translateY(10px);}30%{opacity:1;transform:translateX(-50%) translateY(0);}70%{opacity:1;}100%{opacity:0;}}
-.scroll-hint span{font-size:.55rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(207,10,10,.7);font-weight:600;font-family:'Syne',sans-serif;}
-.scroll-arrow{width:1px;height:36px;background:linear-gradient(to bottom,transparent,rgba(207,10,10,.6));animation:scrollLine 1.8s ease-in-out infinite;}
+/* ── CAROUSEL HERO ── */
+#hero-carousel{width:100%;height:100vh;position:relative;overflow:hidden;background:#000;}
+.car-track{display:flex;height:100%;will-change:transform;transition:transform 1.1s cubic-bezier(.77,0,.175,1);}
+.car-slide{flex:0 0 100%;height:100%;position:relative;overflow:hidden;}
+.car-slide img{width:100%;height:100%;object-fit:cover;object-position:center;filter:brightness(.62) contrast(1.08);transition:transform 8s ease-out;transform:scale(1.06);}
+.car-slide.active img{transform:scale(1);}
+/* Overlay gradient */
+.car-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.72) 0%,rgba(207,10,10,.08) 50%,rgba(0,0,0,.55) 100%);}
+/* Label sur chaque slide */
+.car-label{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:32px 52px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 100%);}
+.car-label-tag{font-size:.52rem;letter-spacing:.38em;text-transform:uppercase;color:var(--orange);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px;}
+.car-label-name{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,3vw,2rem);font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.1;}
+.car-label-sub{font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px;}
+/* Dots navigation */
+.car-dots{position:absolute;bottom:28px;right:52px;z-index:10;display:flex;gap:8px;align-items:center;}
+.car-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .4s;border:none;padding:0;}
+.car-dot.active{width:28px;border-radius:4px;background:var(--red);}
+/* Prev/Next arrows */
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,border-color .3s;backdrop-filter:blur(8px);}
+.car-arrow:hover{background:rgba(207,10,10,.5);border-color:rgba(207,10,10,.7);}
+.car-arrow.prev{left:24px;}
+.car-arrow.next{right:24px;}
+.car-arrow svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;}
+/* Progress bar */
+.car-progress{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(to right,var(--red),var(--orange));z-index:10;transition:width linear;}
+/* Scroll hint */
+.scroll-hint{position:absolute;bottom:36px;left:52px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:10;pointer-events:none;animation:fadeHint 3s ease-in-out 2.5s both;}
+@keyframes fadeHint{0%{opacity:0;transform:translateY(10px);}30%{opacity:1;transform:translateY(0);}70%{opacity:1;}100%{opacity:0;}}
+.scroll-hint span{font-size:.52rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,200,100,.7);font-weight:600;font-family:'Syne',sans-serif;}
+.scroll-arrow{width:1px;height:32px;background:linear-gradient(to bottom,transparent,rgba(220,95,0,.7));animation:scrollLine 1.8s ease-in-out infinite;}
 @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
+/* Counter */
+.car-counter{position:absolute;top:90px;right:52px;z-index:10;font-family:'Syne',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.4);}
+.car-counter .cur{color:#fff;}
+@media(max-width:560px){
+  #hero-carousel{height:70vh;min-height:420px;}
+  .car-label{padding:20px 20px;}
+  .car-dots{right:20px;bottom:20px;}
+  .car-arrow{width:36px;height:36px;}
+  .car-arrow.prev{left:12px;}
+  .car-arrow.next{right:12px;}
+  .scroll-hint{left:20px;}
+  .car-counter{right:20px;}
+}
 
 /* ── REVEAL ── */
 .reveal{opacity:0;transform:translateY(36px);}
@@ -256,28 +320,74 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 .reveal-r{opacity:0;transform:translateX(36px);}
 
 /* ── RESPONSIVE ── */
+
+/* Tablet landscape & small desktop */
+@media(max-width:1100px){
+  #hero{padding:70px 32px 60px;}
+  section{padding:80px 32px;}
+  .hero-inner{gap:40px;}
+  .footer-grid{grid-template-columns:1.2fr 1fr 1fr;gap:32px;}
+  .phone-stack{width:280px;height:440px;}
+  .phone-card{width:180px;height:350px;}
+}
+
+/* Tablet portrait */
 @media(max-width:960px){
-  nav{padding:0 22px;}
-  .nav-links,.nav-cta{display:none;}
-  .nav-burger{display:flex;}
-  .nav-links.mob-open{display:flex;}
   section{padding:72px 22px;}
-  .hero-inner{grid-template-columns:1fr;gap:48px;text-align:center;}
+  #hero{padding:72px 22px 56px;min-height:auto;}
+  .hero-inner{grid-template-columns:1fr;gap:40px;text-align:center;}
   .hero-btns,.hero-stats{justify-content:center;}
   .hero-desc{margin:0 auto 32px;}
+  .hero-visual{justify-content:center;}
+  .phone-stack{width:300px;height:440px;}
+  .phone-card{width:190px;height:360px;}
   .prest-grid{grid-template-columns:1fr;}
-  .bento{grid-template-columns:1fr 1fr;grid-auto-rows:240px;}
-  
-  
   .vedettes-grid{grid-template-columns:1fr;gap:2px;}
   .ved-card:nth-child(2){transform:none;}
   .footer-grid{grid-template-columns:1fr 1fr;gap:28px;}
   .map-wrap{grid-template-columns:1fr;}
 }
+
+/* Mobile large */
+@media(max-width:680px){
+  .hero-title{font-size:clamp(2.4rem,9vw,3.8rem);}
+  .hero-btns{flex-direction:column;align-items:center;gap:12px;}
+  .hero-btns a{width:100%;max-width:320px;justify-content:center;}
+  .hero-stats{gap:22px;flex-wrap:wrap;justify-content:center;}
+  .phone-stack{width:260px;height:380px;}
+  .phone-card{width:165px;height:310px;}
+  .sec-title{font-size:clamp(2rem,8vw,3.2rem);}
+  .avis-card{width:270px;}
+  .ved-card{padding:24px 20px;}
+}
+
+/* Mobile standard */
 @media(max-width:560px){
-  .bento{grid-template-columns:1fr;grid-auto-rows:220px;}
-  
+  #hero{padding:72px 16px 48px;}
+  section{padding:56px 16px;}
+  .bento{grid-template-columns:1fr;}
   .footer-grid{grid-template-columns:1fr;}
+  .footer-bar{flex-direction:column;align-items:center;text-align:center;gap:6px;}
+  .hero-stats{gap:18px;}
+  .hs-num{font-size:1.8rem;}
+  .hero-badge{font-size:.55rem;}
+  .strip-item{font-size:.62rem;padding:0 22px;}
+  .prest-card{padding:36px 24px;}
+  .map-frame{height:180px;}
+  .phone-stack{width:230px;height:340px;}
+  .phone-card{width:148px;height:280px;}
+  .phone-card:nth-child(1){left:-10px;}
+  .phone-card:nth-child(3){right:-10px;}
+}
+
+/* Mobile small */
+@media(max-width:380px){
+  .hero-title{font-size:clamp(2rem,10vw,2.8rem);}
+  .phone-stack{width:200px;height:300px;}
+  .phone-card{width:130px;height:250px;}
+  .hero-btns a{font-size:.68rem;padding:13px 20px;}
+  .btn-wa-lg{font-size:.75rem;padding:13px 24px;}
+  .hs-num{font-size:1.6rem;}
 }
 
 /* ══════════════════════════════════════
@@ -327,10 +437,15 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 .sc-btn:hover{background:#a30808;box-shadow:0 6px 28px rgba(207,10,10,.55);transform:translateY(-1px);}
 
 @media(max-width:768px){
+  #catalogue{padding:70px 0;}
   .sc-card{width:220px;}
   .sc-img-wrap{height:160px;}
-  .cat-intro{padding:0 22px;}
-  .cat-cta{padding:0 22px;}
+}
+@media(max-width:480px){
+  #catalogue{padding:56px 0;}
+  .sc-card{width:185px;}
+  .sc-img-wrap{height:140px;}
+  .sc-name{font-size:.88rem;}
 }
 
 </style>
@@ -341,35 +456,149 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 <div class="cur-ring" id="cur-ring"></div>
 
 <div id="loader">
-  <div class="ld-logo"><span class="s">SUCCESS</span> <span class="b">BUSINESS</span></div>
+  <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="Success Business" style="height:64px;width:64px;object-fit:contain;border-radius:8px;opacity:0;transform:scale(.85);transition:opacity .5s,transform .5s;" id="loader-logo">
+  <div class="ld-logo" style="font-size:clamp(1.2rem,3vw,1.8rem);"><span class="s">SUCCESS</span> <span class="b">BUSINESS</span></div>
   <div class="ld-track"><div class="ld-fill" id="ld-fill"></div></div>
   <div class="ld-sub">Smartphones • Tech Premium • Cotonou</div>
 </div>
 
 <!-- NAV -->
 <nav id="main-nav">
-  <a href="#hero" class="nav-brand"><span class="s">SUCCESS</span><span class="b">&nbsp;BUSINESS</span></a>
+  <a href="#hero" class="nav-brand">
+    <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="Success Business Logo" class="nav-logo-img">
+    <div class="nav-logo-text">
+      <div class="nav-logo-name"><span>Success</span> Business</div>
+    </div>
+  </a>
   <ul class="nav-links" id="nav-links">
     <li><a href="#prestations" onclick="closeMob()">Prestations</a></li>
     <li><a href="#catalogue" onclick="closeMob()">Catalogue</a></li>
     <li><a href="#vedettes" onclick="closeMob()">iPhones</a></li>
     <li><a href="#avis" onclick="closeMob()">Avis</a></li>
     <li><a href="troc.html" onclick="closeMob()">Troc</a></li>
+    <li class="mob-cta-li" style="display:none;">
+      <a href="https://wa.me/22996217922" target="_blank" rel="noopener" class="mob-cta" onclick="closeMob()">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.851L0 24l6.291-1.505A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
+        WhatsApp
+      </a>
+    </li>
   </ul>
   <a href="https://wa.me/22996217922" target="_blank" rel="noopener" class="nav-cta">
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 0C5.373 0 0 5.373 0 12c0 2.123.554 4.12 1.523 5.851L0 24l6.291-1.505A11.93 11.93 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>
     WhatsApp
   </a>
-  <button class="nav-burger" onclick="toggleMob()"><span></span><span></span><span></span></button>
+  <button class="nav-burger" id="nav-burger" aria-label="Menu" aria-expanded="false" onclick="toggleMob()"><span></span><span></span><span></span></button>
 </nav>
 
-<!-- SPLINE — injecté lazily via JS après window.load (non-bloquant) -->
-<div id="spline-scene">
-  <div id="spline-ph" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;">
-    <span style="font-family:'Syne',sans-serif;font-size:.55rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(207,10,10,.35);">Chargement 3D…</span>
-  </div>
+<!-- CAROUSEL HERO — remplace l'animation 3D Spline -->
+<div id="hero-carousel" aria-label="Carousel produits Success Business">
+
+  <!-- TRACK -->
+  <div class="car-track" id="car-track">
+
+    <!-- Slide 1 — iPhone 15 & 16 Pro Max -->
+    <div class="car-slide active">
+      <img src="image/téléchargement (13).jpg" alt="iPhone 15 Pro Max vs iPhone 16 Pro Max" loading="eager">
+      <div class="car-label">
+        <div class="car-label-tag">// Comparatif · Nouveauté</div>
+        <div class="car-label-name">iPhone 15 Pro Max vs 16 Pro Max</div>
+        <div class="car-label-sub">Titane · ProRes 4K · A17 & A18 Pro</div>
+      </div>
+    </div>
+
+    <!-- Slide 2 — iPhone Pro Evolution -->
+    <div class="car-slide">
+      <img src="image/b0c4faf3-c060-4627-98d2-7c5ba80a2b5c.jpg" alt="Évolution iPhone Pro X au 16 Pro" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Catalogue · iPhone Pro</div>
+        <div class="car-label-name">L'évolution iPhone Pro — X au 16 Pro</div>
+        <div class="car-label-sub">Tous les modèles disponibles à Cotonou</div>
+      </div>
+    </div>
+
+    <!-- Slide 3 — Galaxy S25 -->
+    <div class="car-slide">
+      <img src="image/c7711804-78bc-47e7-aa00-92bb9f2b74b6.jpg" alt="Samsung Galaxy S25" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Nouveau · Samsung</div>
+        <div class="car-label-name">Samsung Galaxy S25</div>
+        <div class="car-label-sub">Snapdragon 8 Elite · 50MP · Android 15 · OneUI 7</div>
+      </div>
+    </div>
+
+    <!-- Slide 4 — Galaxy A56 -->
+    <div class="car-slide">
+      <img src="image/c7711804-78bc-47e7-aa00-92bb9f2b74b6.jpg" alt="Samsung Galaxy A56 caractéristiques" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Bientôt disponible · Samsung</div>
+        <div class="car-label-name">Samsung Galaxy A56</div>
+        <div class="car-label-sub">Exynos 1580 · 120Hz · 50+12+5 MP · 5000 mAh</div>
+      </div>
+    </div>
+
+    <!-- Slide 5 — JBL Speakers -->
+    <div class="car-slide">
+      <img src="image/e1d89c91-3c76-4545-94d5-db0de9c0c173.jpg" alt="Enceintes JBL Flip 6, Charge 5, Clip 5" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Audio · JBL by Harman</div>
+        <div class="car-label-name">JBL Flip 6 · Charge 5 · Clip 5</div>
+        <div class="car-label-sub">Bluetooth 5.1 · Waterproof · Son puissant</div>
+      </div>
+    </div>
+
+    <!-- Slide 6 — Harman Kardon Onyx Studio 9 -->
+    <div class="car-slide">
+      <img src="image/e79bb8df-66ce-4f3b-a01b-32cedc7cd7e2.jpg" alt="Harman Kardon Onyx Studio 9" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Audio Premium · Harman/Kardon</div>
+        <div class="car-label-name">Harman/Kardon Onyx Studio 9</div>
+        <div class="car-label-sub">Stéréo Bluetooth · Batterie intégrée · USB Charging</div>
+      </div>
+    </div>
+
+    <!-- Slide 7 — iPhone 16 Pro Max (Unsplash) -->
+    <div class="car-slide">
+      <img src="image/ec24e78f-8d16-4d14-8301-01c10e1bd592.jpg" alt="iPhone 16 Pro Max Titane" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Vedette · iPhone</div>
+        <div class="car-label-name">iPhone 16 Pro Max</div>
+        <div class="car-label-sub">Titane désert · A18 Pro · Camera Control · 6.9" OLED</div>
+      </div>
+    </div>
+
+    <!-- Slide 8 — MacBook Air M3 (Unsplash) -->
+    <div class="car-slide">
+      <img src="image/f3229468-5a74-4751-b5d5-e20d039e4ca8.jpg" alt="MacBook Air M3" loading="lazy">
+      <div class="car-label">
+        <div class="car-label-tag">// Apple · Mac</div>
+        <div class="car-label-name">MacBook Air M3</div>
+        <div class="car-label-sub">Puce M3 · 15h autonomie · Ultra-fin · Disponible</div>
+      </div>
+    </div>
+
+  </div><!-- /car-track -->
+
+  <!-- Arrows -->
+  <button class="car-arrow prev" id="car-prev" aria-label="Slide précédent">
+    <svg viewBox="0 0 24 24"><polyline points="15,18 9,12 15,6"/></svg>
+  </button>
+  <button class="car-arrow next" id="car-next" aria-label="Slide suivant">
+    <svg viewBox="0 0 24 24"><polyline points="9,18 15,12 9,6"/></svg>
+  </button>
+
+  <!-- Dots -->
+  <div class="car-dots" id="car-dots"></div>
+
+  <!-- Counter -->
+  <div class="car-counter"><span class="cur" id="car-cur">01</span> / 08</div>
+
+  <!-- Progress bar -->
+  <div class="car-progress" id="car-progress"></div>
+
+  <!-- Scroll cue -->
   <div class="scroll-hint"><span>Défiler</span><div class="scroll-arrow"></div></div>
-</div>
+
+</div><!-- /hero-carousel -->
 
 <!-- HERO -->
 <section id="hero">
@@ -396,49 +625,23 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
       </div>
     </div>
 
-    <!-- CSS PHONE MOCKUP STACK — 0 emoji, 100% CSS -->
+    <!-- IPHONES HERO — images réelles avec animation flottante -->
     <div class="hero-visual" id="h-visual">
       <div class="phone-stack">
-        <!-- phone gauche -->
+        <!-- phone gauche — iPhone 14 Pro -->
         <div class="phone-card">
-          <div class="pm-di"></div>
-          <div class="pm-screen">
-            <div class="pm-row s"></div><div class="pm-row"></div><div class="pm-row xs"></div>
-            <div class="pm-apps"><div class="pm-app" style="background:rgba(0,0,0,.1)"></div><div class="pm-app" style="background:rgba(0,0,0,.08)"></div><div class="pm-app" style="background:rgba(0,0,0,.06)"></div></div>
-            <div class="pm-wave"></div>
-          </div>
-          <div class="pm-btn-r"></div><div class="pm-btn-l1"></div><div class="pm-btn-l2"></div>
-          <div class="pm-home"></div>
-          <div class="phone-lbl">iPhone 14</div>
+          <img src="https://images.unsplash.com/photo-1678911820864-e5c67e784e89?w=400&q=85&auto=format&fit=crop&crop=center" alt="iPhone 14 Pro" class="phone-real-img">
+          <div class="phone-lbl">iPhone 14 Pro</div>
         </div>
-        <!-- phone centre vedette -->
+        <!-- phone centre vedette — iPhone 16 Pro -->
         <div class="phone-card">
-          <div class="pm-di"></div>
-          <div class="pm-screen">
-            <div class="pm-row s"></div><div class="pm-row"></div><div class="pm-row xs"></div>
-            <div class="pm-apps">
-              <div class="pm-app" style="background:rgba(207,10,10,.35)"></div>
-              <div class="pm-app" style="background:rgba(143,171,212,.25)"></div>
-              <div class="pm-app" style="background:rgba(207,10,10,.2)"></div>
-              <div class="pm-app"></div><div class="pm-app"></div><div class="pm-app"></div>
-            </div>
-            <div class="pm-wave" style="background:linear-gradient(to top,rgba(207,10,10,.4),transparent)"></div>
-          </div>
-          <div class="pm-btn-r"></div><div class="pm-btn-l1"></div><div class="pm-btn-l2"></div>
-          <div class="pm-home" style="background:rgba(255,255,255,.18)"></div>
+          <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=90&auto=format&fit=crop&crop=center" alt="iPhone 16 Pro Max" class="phone-real-img">
           <div class="phone-lbl">iPhone 16 Pro</div>
         </div>
-        <!-- phone droite -->
+        <!-- phone droite — iPhone 15 Pro -->
         <div class="phone-card">
-          <div class="pm-di"></div>
-          <div class="pm-screen">
-            <div class="pm-row s"></div><div class="pm-row"></div><div class="pm-row xs"></div>
-            <div class="pm-apps"><div class="pm-app" style="background:rgba(0,0,0,.1)"></div><div class="pm-app" style="background:rgba(0,0,0,.08)"></div><div class="pm-app" style="background:rgba(0,0,0,.06)"></div></div>
-            <div class="pm-wave"></div>
-          </div>
-          <div class="pm-btn-r"></div><div class="pm-btn-l1"></div><div class="pm-btn-l2"></div>
-          <div class="pm-home"></div>
-          <div class="phone-lbl">Samsung S25</div>
+          <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=85&auto=format&fit=crop&crop=center" alt="iPhone 15 Pro" class="phone-real-img">
+          <div class="phone-lbl">iPhone 15 Pro</div>
         </div>
       </div>
       <div class="hero-tag t1">✓ Garantie</div>
@@ -526,7 +729,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 16 Pro Max</div>
             <div class="sc-desc">Titane · A18 Pro · 6.9" OLED · Camera Control</div>
-            <div class="sc-price">Dès 850 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2016%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -538,7 +740,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 16 Pro</div>
             <div class="sc-desc">Puce A18 Pro · Titane désert · ProRes 4K 120fps</div>
-            <div class="sc-price">Dès 700 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2016%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -550,7 +751,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 15 Pro Max</div>
             <div class="sc-desc">USB-C · 48 MP · 5x Téléobjectif · Titane naturel</div>
-            <div class="sc-price">Dès 620 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2015%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -562,7 +762,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy S25 Ultra</div>
             <div class="sc-desc">Galaxy AI · Stylet S Pen · 200 MP · Snapdragon 8 Elite</div>
-            <div class="sc-price">Dès 780 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20S25%20Ultra" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -574,7 +773,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPad Pro M4</div>
             <div class="sc-desc">Écran OLED XDR · Puce M4 · Ultra-fin · 11" & 13"</div>
-            <div class="sc-price">Dès 600 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPad%20Pro%20M4" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -586,7 +784,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Apple Watch Series 10</div>
             <div class="sc-desc">Plus fin, plus grand · Détection apnée du sommeil</div>
-            <div class="sc-price">Dès 150 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Apple%20Watch%20Series%2010" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -598,7 +795,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 15 Pro</div>
             <div class="sc-desc">Dynamic Island · Action Button · USB-C · A17 Pro</div>
-            <div class="sc-price">Dès 540 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2015%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -610,7 +806,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy Z Fold 6</div>
             <div class="sc-desc">Écran pliable 7.6" · Galaxy AI · Stylet compatible</div>
-            <div class="sc-price">Dès 900 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20Z%20Fold%206" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -622,7 +817,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro Max</div>
             <div class="sc-desc">Dynamic Island · Always-On Display · 48 MP · A16</div>
-            <div class="sc-price">Dès 450 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -634,7 +828,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">MacBook Air M3</div>
             <div class="sc-desc">Puce M3 · 15 heures d'autonomie · 13" & 15"</div>
-            <div class="sc-price">Dès 750 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20MacBook%20Air%20M3" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -646,7 +839,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">AirPods Pro 2</div>
             <div class="sc-desc">Réduction de bruit active · Audio spatial · H2</div>
-            <div class="sc-price">Dès 100 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20AirPods%20Pro%202" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -658,7 +850,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy S24+</div>
             <div class="sc-desc">Galaxy AI · 6.7" QHD+ 120Hz · Triple caméra 50 MP</div>
-            <div class="sc-price">Dès 480 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20S24%2B" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -671,7 +862,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 16 Pro Max</div>
             <div class="sc-desc">Titane · A18 Pro · 6.9" OLED · Camera Control</div>
-            <div class="sc-price">Dès 850 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2016%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -683,7 +873,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 16 Pro</div>
             <div class="sc-desc">Puce A18 Pro · Titane désert · ProRes 4K 120fps</div>
-            <div class="sc-price">Dès 700 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2016%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -695,7 +884,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 15 Pro Max</div>
             <div class="sc-desc">USB-C · 48 MP · 5x Téléobjectif · Titane naturel</div>
-            <div class="sc-price">Dès 620 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2015%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -707,7 +895,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy S25 Ultra</div>
             <div class="sc-desc">Galaxy AI · Stylet S Pen · 200 MP · Snapdragon 8 Elite</div>
-            <div class="sc-price">Dès 780 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20S25%20Ultra" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -719,7 +906,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPad Pro M4</div>
             <div class="sc-desc">Écran OLED XDR · Puce M4 · Ultra-fin · 11" & 13"</div>
-            <div class="sc-price">Dès 600 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPad%20Pro%20M4" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -731,7 +917,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Apple Watch Series 10</div>
             <div class="sc-desc">Plus fin, plus grand · Détection apnée du sommeil</div>
-            <div class="sc-price">Dès 150 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Apple%20Watch%20Series%2010" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -743,7 +928,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 15 Pro</div>
             <div class="sc-desc">Dynamic Island · Action Button · USB-C · A17 Pro</div>
-            <div class="sc-price">Dès 540 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2015%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -755,7 +939,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy Z Fold 6</div>
             <div class="sc-desc">Écran pliable 7.6" · Galaxy AI · Stylet compatible</div>
-            <div class="sc-price">Dès 900 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20Z%20Fold%206" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -767,7 +950,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro Max</div>
             <div class="sc-desc">Dynamic Island · Always-On Display · 48 MP · A16</div>
-            <div class="sc-price">Dès 450 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -779,7 +961,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">MacBook Air M3</div>
             <div class="sc-desc">Puce M3 · 15 heures d'autonomie · 13" & 15"</div>
-            <div class="sc-price">Dès 750 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20MacBook%20Air%20M3" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -791,7 +972,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">AirPods Pro 2</div>
             <div class="sc-desc">Réduction de bruit active · Audio spatial · H2</div>
-            <div class="sc-price">Dès 100 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20AirPods%20Pro%202" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -803,7 +983,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy S24+</div>
             <div class="sc-desc">Galaxy AI · 6.7" QHD+ 120Hz · Triple caméra 50 MP</div>
-            <div class="sc-price">Dès 480 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20S24%2B" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -821,7 +1000,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro</div>
             <div class="sc-desc">Dynamic Island · 6.1" Super Retina XDR · A16 Bionic</div>
-            <div class="sc-price">Dès 380 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -833,7 +1011,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Apple Watch Ultra 2</div>
             <div class="sc-desc">Boîtier Titane · 60h autonomie · GPS double fréquence</div>
-            <div class="sc-price">Dès 280 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Apple%20Watch%20Ultra%202" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -845,7 +1022,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 13 Pro Max</div>
             <div class="sc-desc">Mode cinématique · ProRes · 6.7" 120Hz · A15</div>
-            <div class="sc-price">Dès 300 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2013%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -857,7 +1033,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy A55</div>
             <div class="sc-desc">6.6" AMOLED · Triple caméra 50 MP · 5G · IP67</div>
-            <div class="sc-price">Dès 180 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20A55" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -869,7 +1044,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPad Air M2</div>
             <div class="sc-desc">Puce M2 · Écran Liquid Retina · Polyvalent & léger</div>
-            <div class="sc-price">Dès 400 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPad%20Air%20M2" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -881,7 +1055,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone SE 4</div>
             <div class="sc-desc">Design iPhone 16 · Face ID · A18 · Prix accessible</div>
-            <div class="sc-price">Dès 280 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%20SE%204" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -893,7 +1066,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy S23 Ultra</div>
             <div class="sc-desc">200 MP · Zoom x100 · S Pen · Snapdragon 8 Gen 2</div>
-            <div class="sc-price">Dès 420 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20S23%20Ultra" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -905,7 +1077,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Google Pixel 9 Pro</div>
             <div class="sc-desc">IA Google · Gemini embarqué · Triple caméra · 50 MP</div>
-            <div class="sc-price">Dès 500 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Google%20Pixel%209%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -917,7 +1088,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 12 Pro Max</div>
             <div class="sc-desc">LiDAR · Night Mode · A14 Bionic · 6.7" OLED</div>
-            <div class="sc-price">Dès 220 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2012%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -929,7 +1099,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Xiaomi 14 Ultra</div>
             <div class="sc-desc">Triple caméra Leica · 1 pouce · 90W charge HyperSonic</div>
-            <div class="sc-price">Dès 560 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Xiaomi%2014%20Ultra" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -941,7 +1110,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">OnePlus 12</div>
             <div class="sc-desc">Charge 100W SUPERVOOC · Snapdragon 8 Gen 3 · Hasselblad</div>
-            <div class="sc-price">Dès 350 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20OnePlus%2012" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -953,7 +1121,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 16</div>
             <div class="sc-desc">Camera Control · A18 · Dynamic Island · 6.1" OLED</div>
-            <div class="sc-price">Dès 480 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2016" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -966,8 +1133,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro</div>
             <div class="sc-desc">Dynamic Island · 6.1" Super Retina XDR · A16 Bionic</div>
-            <div class="sc-price">Dès 380 000 FCFA</div>
-            <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
+            <a href="image/téléchargement.jpg" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
 <div class="sc-card">
@@ -978,7 +1144,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Apple Watch Ultra 2</div>
             <div class="sc-desc">Boîtier Titane · 60h autonomie · GPS double fréquence</div>
-            <div class="sc-price">Dès 280 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Apple%20Watch%20Ultra%202" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -990,7 +1155,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 13 Pro Max</div>
             <div class="sc-desc">Mode cinématique · ProRes · 6.7" 120Hz · A15</div>
-            <div class="sc-price">Dès 300 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2013%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1002,7 +1166,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy A55</div>
             <div class="sc-desc">6.6" AMOLED · Triple caméra 50 MP · 5G · IP67</div>
-            <div class="sc-price">Dès 180 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20A55" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1014,7 +1177,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPad Air M2</div>
             <div class="sc-desc">Puce M2 · Écran Liquid Retina · Polyvalent & léger</div>
-            <div class="sc-price">Dès 400 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPad%20Air%20M2" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1026,7 +1188,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone SE 4</div>
             <div class="sc-desc">Design iPhone 16 · Face ID · A18 · Prix accessible</div>
-            <div class="sc-price">Dès 280 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%20SE%204" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1038,7 +1199,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Samsung Galaxy S23 Ultra</div>
             <div class="sc-desc">200 MP · Zoom x100 · S Pen · Snapdragon 8 Gen 2</div>
-            <div class="sc-price">Dès 420 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Samsung%20Galaxy%20S23%20Ultra" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1050,7 +1210,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Google Pixel 9 Pro</div>
             <div class="sc-desc">IA Google · Gemini embarqué · Triple caméra · 50 MP</div>
-            <div class="sc-price">Dès 500 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Google%20Pixel%209%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1062,7 +1221,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 12 Pro Max</div>
             <div class="sc-desc">LiDAR · Night Mode · A14 Bionic · 6.7" OLED</div>
-            <div class="sc-price">Dès 220 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2012%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1074,7 +1232,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">Xiaomi 14 Ultra</div>
             <div class="sc-desc">Triple caméra Leica · 1 pouce · 90W charge HyperSonic</div>
-            <div class="sc-price">Dès 560 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20Xiaomi%2014%20Ultra" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1086,7 +1243,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">OnePlus 12</div>
             <div class="sc-desc">Charge 100W SUPERVOOC · Snapdragon 8 Gen 3 · Hasselblad</div>
-            <div class="sc-price">Dès 350 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20OnePlus%2012" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1098,7 +1254,6 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <div class="sc-body">
             <div class="sc-name">iPhone 16</div>
             <div class="sc-desc">Camera Control · A18 · Dynamic Island · 6.1" OLED</div>
-            <div class="sc-price">Dès 480 000 FCFA</div>
             <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2016" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
@@ -1123,16 +1278,16 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
     <div class="ved-card">
       <div class="ved-phone-wrap">
         <!-- AJOUT : vraie photo iPhone -->
-        <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=200&q=80&auto=format&fit=crop" alt="iPhone 15 Pro" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(207,10,10,.2));transition:transform .5s;" class="ved-real-img" loading="lazy">
+        <img src="image/WhatsApp Image 2026-03-17 at 21.42.14.jpeg" alt="iPhone 15 Pro" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(207,10,10,.2));transition:transform .5s;" class="ved-real-img" loading="lazy">
       </div>
       <div class="ved-model">iPhone 15 Pro</div>
       <p class="ved-spec">Puce A17 Pro · Titane · 48 MP · USB-C · 6.1"</p>
       <span class="ved-badge">En stock</span><br>
-      <a href="https://wa.me/22996217922?text=Bonjour%20Success%20Business%2C%20iPhone%2015%20Pro." target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
+      <a href="image/WhatsApp Image 2026-03-17 at 21.42.15.jpeg" target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
     </div>
     <div class="ved-card">
       <div class="ved-phone-wrap">
-        <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=200&q=80&auto=format&fit=crop" alt="iPhone 16 Pro Max" style="height:140px;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(207,10,10,.35));transition:transform .5s;" class="ved-real-img" loading="lazy">
+        <img src="image/WhatsApp Image 2026-03-17 at 21.42.14 (1).jpeg" alt="iPhone 16 Pro Max" style="height:140px;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(207,10,10,.35));transition:transform .5s;" class="ved-real-img" loading="lazy">
       </div>
       <div class="ved-model">iPhone 16 Pro Max</div>
       <p class="ved-spec">Puce A18 Pro · Camera Control · 5x Téléobjectif · 6.9"</p>
@@ -1141,7 +1296,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
     </div>
     <div class="ved-card">
       <div class="ved-phone-wrap">
-        <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=200&q=80&auto=format&fit=crop" alt="iPhone 14 Pro Max" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.12));transition:transform .5s;" class="ved-real-img" loading="lazy">
+        <img src="image/téléchargement (13).jpg" alt="iPhone 14 Pro Max" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.12));transition:transform .5s;" class="ved-real-img" loading="lazy">
       </div>
       <div class="ved-model">iPhone 14 Pro Max</div>
       <p class="ved-spec">Puce A16 · Dynamic Island · 48 MP · Always-On · 6.7"</p>
@@ -1180,7 +1335,12 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 <footer>
   <div class="footer-grid">
     <div class="footer-brand reveal-l">
-      <div class="fb-logo"><div class="fb-name"><span class="s">SUCCESS</span> <span class="b">BUSINESS</span></div></div>
+      <a href="#hero" class="nav-brand">
+    <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="Success Business Logo" class="nav-logo-img">
+    <div class="nav-logo-text">
+      <div class="nav-logo-name"><span>Success</span> Business</div>
+    </div>
+  </a>
       <p>Votre partenaire de confiance pour l'achat, la vente et l'échange de smartphones premium au Bénin.</p>
       <div class="socials">
         <a href="#" class="soc-btn" title="Facebook">
@@ -1235,7 +1395,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
       </div>
       <div class="fct">
         <div class="fct-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
-        <a href="mailto:successbusinessbenin@gmail.com">successbusinessbenin@gmail.com</a>
+        <a href="/cdn-cgi/l/email-protection#daa9afb9b9bfa9a9b8afa9b3b4bfa9a9b8bfb4b3b49abdb7bbb3b6f4b9b5b7"><span class="__cf_email__" data-cfemail="c9babcaaaaacbabaabbcbaa0a7acbabaabaca7a0a789aea4a8a0a5e7aaa6a4">[email&#160;protected]</span></a>
       </div>
     </div>
   </div>
@@ -1260,7 +1420,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 </footer>
 
 <!-- ④ SCRIPTS EN BAS — ne bloquent plus le parsing HTML (gain LCP majeur) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
 <script src="https://unpkg.com/@studio-freight/lenis@1.0.33/dist/lenis.min.js"></script>
 <script>
@@ -1277,14 +1437,34 @@ document.querySelectorAll('a,button,.sc-card,.ved-card').forEach(el=>{
   el.addEventListener('mouseleave',()=>{ring.style.width='30px';ring.style.height='30px';ring.style.borderColor='rgba(207,10,10,.7)';});
 });
 
-/* ── NAV SCROLL — passive:true ── */
+/* ── NAV SCROLL ── */
 window.addEventListener('scroll',()=>{
-  document.getElementById('main-nav').style.borderBottomColor=window.scrollY>50?'rgba(207,10,10,.22)':'rgba(207,10,10,.08)';
+  const nav=document.getElementById('main-nav');
+  if(window.scrollY>50){nav.classList.add('scrolled');nav.style.borderBottomColor='rgba(207,10,10,.22)';}
+  else{nav.classList.remove('scrolled');nav.style.borderBottomColor='rgba(207,10,10,.08)';}
 },{passive:true});
 
 /* ── MOB MENU ── */
-function toggleMob(){document.getElementById('nav-links').classList.toggle('mob-open');}
-function closeMob(){document.getElementById('nav-links').classList.remove('mob-open');}
+function toggleMob(){
+  const links=document.getElementById('nav-links');
+  const burger=document.getElementById('nav-burger');
+  const isOpen=links.classList.toggle('mob-open');
+  burger.classList.toggle('open',isOpen);
+  burger.setAttribute('aria-expanded',isOpen);
+  // Show/hide CTA inside mobile menu
+  const mobCta=links.querySelector('.mob-cta-li');
+  if(mobCta) mobCta.style.display=isOpen?'list-item':'none';
+  document.body.style.overflow=isOpen?'hidden':'';
+}
+function closeMob(){
+  const links=document.getElementById('nav-links');
+  const burger=document.getElementById('nav-burger');
+  links.classList.remove('mob-open');
+  if(burger){burger.classList.remove('open');burger.setAttribute('aria-expanded','false');}
+  const mobCta=links?links.querySelector('.mob-cta-li'):null;
+  if(mobCta) mobCta.style.display='none';
+  document.body.style.overflow='';
+}
 
 /* ── COUNTUP — stats héros ── */
 function countUp(el){
@@ -1322,19 +1502,104 @@ lenis.on('scroll',ScrollTrigger.update);
 gsap.ticker.add(t=>lenis.raf(t*1000));
 gsap.ticker.lagSmoothing(0);
 
-/* ── LOADER + SPLINE LAZY ── */
+/* ── LOADER + CAROUSEL INIT ── */
 window.addEventListener('load',()=>{
-  /* Spline injecté après chargement page = jamais bloquant */
-  const ph=document.getElementById('spline-ph');
-  const sv=document.createElement('spline-viewer');
-  sv.setAttribute('url','https://prod.spline.design/dGJp2wNT2GsZg3oC/scene.splinecode');
-  sv.setAttribute('loading-anim-type','spinner-small-dark');
-  sv.style.cssText='position:absolute;inset:0;width:100%;height:100%;';
-  document.getElementById('spline-scene').prepend(sv);
-  if(ph)ph.remove();
+
+  /* ── CAROUSEL ── */
+  const track=document.getElementById('car-track');
+  const slides=track ? track.querySelectorAll('.car-slide') : [];
+  const dotsWrap=document.getElementById('car-dots');
+  const curEl=document.getElementById('car-cur');
+  const progressEl=document.getElementById('car-progress');
+  const TOTAL=slides.length;
+  const DURATION=3500; // ms par slide
+  let current=0, timer=null, progressTimer=null, isDragging=false, startX=0;
+
+  if(TOTAL>0){
+    // Build dots
+    slides.forEach((_,i)=>{
+      const d=document.createElement('button');
+      d.className='car-dot'+(i===0?' active':'');
+      d.setAttribute('aria-label','Slide '+(i+1));
+      d.addEventListener('click',()=>goTo(i));
+      dotsWrap.appendChild(d);
+    });
+
+    function updateUI(){
+      // Move track
+      track.style.transform=`translateX(-${current*100}%)`;
+      // Slides active class
+      slides.forEach((s,i)=>s.classList.toggle('active',i===current));
+      // Dots
+      dotsWrap.querySelectorAll('.car-dot').forEach((d,i)=>d.classList.toggle('active',i===current));
+      // Counter
+      if(curEl) curEl.textContent=String(current+1).padStart(2,'0');
+      // Progress reset
+      if(progressEl){progressEl.style.transition='none';progressEl.style.width='0%';}
+      requestAnimationFrame(()=>{
+        requestAnimationFrame(()=>{
+          if(progressEl){progressEl.style.transition=`width ${DURATION}ms linear`;progressEl.style.width='100%';}
+        });
+      });
+    }
+
+    function goTo(n){
+      current=(n+TOTAL)%TOTAL;
+      updateUI();
+      clearTimeout(timer);
+      timer=setTimeout(next, DURATION);
+    }
+
+    function next(){ goTo(current+1); }
+    function prev(){ goTo(current-1); }
+
+    // Arrows
+    const btnPrev=document.getElementById('car-prev');
+    const btnNext=document.getElementById('car-next');
+    if(btnPrev) btnPrev.addEventListener('click',()=>goTo(current-1));
+    if(btnNext) btnNext.addEventListener('click',()=>goTo(current+1));
+
+    // Keyboard
+    document.addEventListener('keydown',e=>{
+      if(e.key==='ArrowLeft') goTo(current-1);
+      if(e.key==='ArrowRight') goTo(current+1);
+    });
+
+    // Touch/drag support
+    const car=document.getElementById('hero-carousel');
+    if(car){
+      car.addEventListener('touchstart',e=>{startX=e.touches[0].clientX;isDragging=true;},{passive:true});
+      car.addEventListener('touchend',e=>{
+        if(!isDragging)return;
+        const dx=e.changedTouches[0].clientX-startX;
+        if(Math.abs(dx)>50) dx<0?goTo(current+1):goTo(current-1);
+        isDragging=false;
+      },{passive:true});
+      car.addEventListener('mousedown',e=>{startX=e.clientX;isDragging=true;});
+      car.addEventListener('mouseup',e=>{
+        if(!isDragging)return;
+        const dx=e.clientX-startX;
+        if(Math.abs(dx)>50) dx<0?goTo(current+1):goTo(current-1);
+        isDragging=false;
+      });
+    }
+
+    // Pause on hover
+    if(car){
+      car.addEventListener('mouseenter',()=>{clearTimeout(timer);if(progressEl)progressEl.style.animationPlayState='paused';});
+      car.addEventListener('mouseleave',()=>{timer=setTimeout(next,DURATION);if(progressEl)progressEl.style.animationPlayState='running';});
+    }
+
+    // Start
+    updateUI();
+    timer=setTimeout(next, DURATION);
+  }
 
   const tl=gsap.timeline();
-  tl.to('#loader .ld-logo',{opacity:1,y:0,duration:.9,ease:'power3.out'})
+  // Animate loader logo image
+  const loaderLogo=document.getElementById('loader-logo');
+  if(loaderLogo){gsap.to(loaderLogo,{opacity:1,scale:1,duration:.6,ease:'back.out(1.7)'});}
+  tl.to('#loader .ld-logo',{opacity:1,y:0,duration:.9,ease:'power3.out'},.3)
     .to('#loader .ld-sub',{opacity:1,duration:.5},'-=.4')
     .to('#ld-fill',{width:'100%',duration:1.6,ease:'power2.inOut'},'-=.3')
     .to('#loader',{yPercent:-100,duration:1.3,ease:'expo.inOut',delay:.15})
@@ -1449,11 +1714,11 @@ gsap.utils.toArray('.prest-icon').forEach(icon=>{
 });
 
 /* ══════════════════════════════
-   AJOUT — ombres plus prononcées au hover vedettes
+   AJOUT — ombres renforcées sur hover fg-items
    ══════════════════════════════ */
-document.querySelectorAll('.ved-card').forEach(card=>{
-  card.addEventListener('mouseenter',()=>gsap.to(card,{y:-8,boxShadow:'0 28px 60px rgba(207,10,10,.18)',duration:.4,ease:'power2.out'}));
-  card.addEventListener('mouseleave',()=>gsap.to(card,{y:0,boxShadow:'',duration:.5,ease:'power3.out'}));
+document.querySelectorAll('.fg-item').forEach(item=>{
+  item.addEventListener('mouseenter',()=>gsap.to(item,{y:-4,boxShadow:'0 12px 32px rgba(207,10,10,.14)',duration:.35,ease:'power2.out'}));
+  item.addEventListener('mouseleave',()=>gsap.to(item,{y:0,boxShadow:'',duration:.45,ease:'power3.out'}));
 });
 
 </script>
