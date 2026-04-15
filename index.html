@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Success Business — Smartphones & Tech Premium · Cotonou</title>
-<meta name="description" content="Success Business – Achat, vente et troque de smartphones premium à Cotonou. iPhones, Samsung, iPad, montres connectées.">
+<title>SUCCÈS BUSINESS — Smartphones & Tech Premium · Cotonou</title>
+<meta name="description" content="SUCCÈS BUSINESS – Achat, vente et troque de smartphones premium à Cotonou. iPhones, Samsung, iPad, montres connectées.">
 
 <!-- ① PERF: résolution DNS + connexion établie avant que le navigateur en ait besoin -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,17 +13,11 @@
 <link rel="dns-prefetch" href="https://unpkg.com">
 <link rel="dns-prefetch" href="https://images.unsplash.com">
 
-<!-- ② FONTS: display=swap → texte visible instantanément, police appliquée sans FOIT -->
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-<!-- ④ GSAP + Lenis → déplacés en BAS du <body> : gain LCP ~500-700ms -->
-<meta name="theme-color" content="#EEEEEE">
-<!-- ⑤ PERF: preload hero font weights -->
-<link rel="preload" href="https://fonts.gstatic.com/s/syne/v22/8vIS7w4qzmVxsWxjBZRjr0FKM_04uQ.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="theme-color" content="#FFFFFF">
 
 <style>
 :root{
-  --bg:#EEEEEE;--bg2:#E5E5E5;--bg3:#D8D8D8;
+  --bg:#FFFFFF;--bg2:#FAFAFA;--bg3:#F0F0F0;
   --red:#CF0A0A;--orange:#DC5F00;
   --black:#000000;--white:#EEEEEE;
   --muted:rgba(0,0,0,.52);
@@ -61,41 +55,40 @@ nav{padding-left:max(52px,env(safe-area-inset-left));padding-right:max(52px,env(
 .phone-stack{transform-style:preserve-3d;}
 
 /* ── LOADER ── */
-#loader{position:fixed;inset:0;background:var(--bg);z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;}
-.ld-logo{font-family:'Syne',sans-serif;font-size:clamp(1.8rem,4vw,3rem);font-weight:800;letter-spacing:.1em;opacity:0;transform:translateY(12px);}
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.25rem;}
+.ld-logo{font-family:var(--font-sans);font-size:clamp(1.8rem,4vw,3rem);font-weight:700;letter-spacing:0.02em;line-height:1.2;opacity:0;transform:translateY(0.75rem);}
 .ld-logo .s{color:var(--red);}.ld-logo .b{color:var(--black);}
-.ld-track{width:140px;height:1px;background:rgba(0,0,0,.1);}
-.ld-fill{height:1px;width:0;background:linear-gradient(to right,var(--red),var(--orange));}
-.ld-sub{font-size:.5rem;letter-spacing:.55em;text-transform:uppercase;color:rgba(0,0,0,.4);opacity:0;}
+.ld-track{width:8.75rem;height:0.0625rem;background:rgba(0,0,0,.1);}
+.ld-fill{height:0.0625rem;width:0;background:linear-gradient(to right,var(--red),var(--orange));}
+.ld-sub{font-size:0.625rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(0,0,0,.4);opacity:0;}
 
 /* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:0 48px;height:72px;background:rgba(238,238,238,0.92);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(207,10,10,.12);transition:background .4s,border-color .4s,box-shadow .4s;}
-nav.scrolled{background:rgba(238,238,238,0.98);box-shadow:0 2px 24px rgba(0,0,0,.06);border-bottom-color:rgba(207,10,10,.22);}
+nav{position:fixed;top:0;left:0;right:0;z-index:800;display:flex;align-items:center;justify-content:space-between;padding:0 3rem;height:4.5rem;background:rgba(255,255,255,0.92);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid rgba(207,10,10,.12);transition:background .4s,border-color .4s,box-shadow .4s;}
+nav.scrolled{background:rgba(255,255,255,0.98);box-shadow:0 2px 24px rgba(0,0,0,.06);border-bottom-color:rgba(207,10,10,.22);}
 /* Logo area */
-.nav-brand{text-decoration:none;display:flex;align-items:center;gap:10px;flex-shrink:0;}
-.nav-logo-img{height:40px;width:40px;object-fit:contain;border-radius:4px;}
+.nav-brand{text-decoration:none;display:flex;align-items:center;gap:0.625rem;flex-shrink:0;}
+.nav-logo-img{height:2.5rem;width:2.5rem;object-fit:contain;border-radius:0.25rem;}
 .nav-logo-text{display:flex;flex-direction:column;line-height:1;}
-.nav-logo-name{font-family:'Syne',sans-serif;font-size:.72rem;font-weight:800;letter-spacing:.1em;color:var(--black);text-transform:uppercase;}
+.nav-logo-name{font-family:var(--font-sans);font-size:0.75rem;font-weight:700;letter-spacing:0.05em;color:var(--black);text-transform:uppercase;}
 .nav-logo-name span{color:var(--red);}
-.nav-logo-initials{font-family:'Syne',sans-serif;font-size:.48rem;font-weight:700;letter-spacing:.35em;color:var(--orange);text-transform:uppercase;margin-top:1px;}
 /* Nav links */
-.nav-links{display:flex;align-items:center;gap:28px;list-style:none;}
-.nav-links a{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:rgba(0,0,0,.5);text-decoration:none;transition:color .25s;position:relative;}
-.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--red);transition:width .3s;}
+.nav-links{display:flex;align-items:center;gap:1.75rem;list-style:none;}
+.nav-links a{font-size:0.8125rem;letter-spacing:0.02em;text-transform:none;font-weight:500;color:rgba(0,0,0,.6);text-decoration:none;transition:color .25s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-0.1875rem;left:0;width:0;height:0.09375rem;background:var(--red);transition:width .3s;}
 .nav-links a:hover{color:var(--red);}
 .nav-links a:hover::after{width:100%;}
 /* CTA */
-.nav-cta{background:var(--red);color:#fff;padding:10px 20px;border-radius:4px;font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:background .3s,transform .2s;flex-shrink:0;min-height:40px;}
-.nav-cta svg{width:14px;height:14px;fill:currentColor;flex-shrink:0;}
+.nav-cta{background:var(--red);color:#fff;padding:0.625rem 1.25rem;border-radius:0.25rem;font-size:0.75rem;font-weight:600;letter-spacing:0.02em;text-transform:none;text-decoration:none;display:inline-flex;align-items:center;gap:0.4375rem;transition:background .3s,transform .2s;flex-shrink:0;min-height:2.5rem;}
+.nav-cta svg{width:0.875rem;height:0.875rem;fill:currentColor;flex-shrink:0;}
 .nav-cta:hover{background:var(--black);transform:translateY(-1px);}
 /* Burger */
-.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;padding:8px;width:40px;height:40px;}
-.nav-burger span{display:block;width:22px;height:2px;background:var(--black);transition:transform .35s,opacity .25s,width .25s;border-radius:2px;}
+.nav-burger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;justify-content:center;gap:0.3125rem;padding:0.5rem;width:2.5rem;height:2.5rem;}
+.nav-burger span{display:block;width:1.375rem;height:0.125rem;background:var(--black);transition:transform .35s,opacity .25s,width .25s;border-radius:0.125rem;}
 .nav-burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
 .nav-burger.open span:nth-child(2){opacity:0;width:0;}
 .nav-burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 /* Mobile menu */
-.nav-links.mob-open{display:flex;flex-direction:column;position:fixed;top:72px;inset-inline:0;bottom:0;background:var(--bg);z-index:790;align-items:center;justify-content:center;gap:28px;padding:32px 24px;}
+.nav-links.mob-open{display:flex;flex-direction:column;position:fixed;top:4.5rem;inset-inline:0;bottom:0;background:var(--bg);z-index:790;align-items:center;justify-content:center;gap:1.75rem;padding:2rem 1.5rem;}
 .nav-links.mob-open a{font-size:1.3rem;letter-spacing:.08em;color:var(--black);}
 .nav-links.mob-open a:hover{color:var(--red);}
 .nav-links.mob-open a::after{display:none;}
@@ -103,35 +96,34 @@ nav.scrolled{background:rgba(238,238,238,0.98);box-shadow:0 2px 24px rgba(0,0,0,
 .mob-cta-wrap{display:none;}
 .nav-links.mob-open ~ .mob-cta-wrap{display:none;}
 @media(max-width:960px){
-  nav{padding:0 20px;height:64px;}
+  nav{padding:0 1.25rem;height:4rem;}
   .nav-links:not(.mob-open){display:none;}
   .nav-cta{display:none;}
   .nav-burger{display:flex;}
-  .nav-links.mob-open{top:64px;}
-  .nav-links.mob-open .mob-cta{display:inline-flex;margin-top:16px;background:var(--red);color:#fff;padding:14px 32px;border-radius:4px;font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;align-items:center;gap:8px;}
-  .nav-logo-img{height:34px;width:34px;}
+  .nav-links.mob-open{top:4rem;}
+  .nav-links.mob-open .mob-cta{display:inline-flex;margin-top:1rem;background:var(--red);color:#fff;padding:0.875rem 2rem;border-radius:0.25rem;font-weight:700;font-size:0.875rem;letter-spacing:0.02rem;text-transform:none;text-decoration:none;align-items:center;gap:0.5rem;}
+  .nav-logo-img{height:2.125rem;width:2.125rem;}
 }
 
 /* ── HERO ── */
-#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:70px 52px 60px;}
-.hero-bg-glow{position:absolute;width:600px;height:500px;background:radial-gradient(ellipse,rgba(207,10,10,.08),transparent 70%);top:-100px;left:50%;transform:translateX(-50%);pointer-events:none;}
-.hero-grid-lines{position:absolute;inset:0;background-image:linear-gradient(rgba(207,10,10,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(207,10,10,.07) 1px,transparent 1px);background-size:55px 55px;mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black,transparent);pointer-events:none;}
-.hero-inner{max-width:1200px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;z-index:1;}
-.hero-badge{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(207,10,10,.3);color:var(--red);padding:6px 16px;border-radius:999px;font-size:.62rem;letter-spacing:.25em;text-transform:uppercase;font-weight:700;margin-bottom:24px;opacity:0;}
-.hero-badge::before{content:'';width:6px;height:6px;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
+#hero{min-height:100vh;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:4.375rem 3.25rem 3.75rem;}
+.hero-bg-glow{position:absolute;width:37.5rem;height:31.25rem;background:radial-gradient(ellipse,rgba(207,10,10,.08),transparent 70%);top:-6.25rem;left:50%;transform:translateX(-50%);pointer-events:none;}
+.hero-inner{max-width:75rem;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid rgba(207,10,10,.3);color:var(--red);padding:0.375rem 1rem;border-radius:62.4375rem;font-size:0.75rem;letter-spacing:0.02em;text-transform:none;font-weight:600;margin-bottom:1.5rem;opacity:0;}
+.hero-badge::before{content:'';width:0.375rem;height:0.375rem;background:var(--red);border-radius:50%;animation:pulse 2s infinite;}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.4;transform:scale(1.6);}}
-.hero-title{font-family:'Syne',sans-serif;font-size:clamp(3rem,6.5vw,6rem);line-height:.93;font-weight:800;letter-spacing:-.02em;margin-bottom:20px;opacity:0;transform:translateY(40px);color:var(--black);}
+.hero-title{font-family:var(--font-serif);font-size:clamp(3rem,6.5vw,6rem);line-height:1.2;font-weight:700;letter-spacing:-0.01em;margin-bottom:1.25rem;opacity:0;transform:translateY(2.5rem);color:var(--black);}
 .hero-title .cit{color:var(--red);}.hero-title .jau{color:var(--orange);}
-.hero-desc{font-size:.95rem;color:var(--muted);line-height:1.8;max-width:400px;margin-bottom:36px;opacity:0;}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap;opacity:0;}
-.btn-primary{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:#fff;padding:14px 28px;border-radius:3px;font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;box-shadow:0 0 24px rgba(207,10,10,.18);transition:background .3s,box-shadow .3s;}
+.hero-desc{font-size:1rem;color:var(--muted);line-height:1.5;max-width:25rem;margin-bottom:2.25rem;opacity:0;}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;}
+.btn-primary{display:inline-flex;align-items:center;gap:0.5rem;background:var(--red);color:#fff;padding:0.875rem 1.75rem;border-radius:0.1875rem;font-weight:600;font-size:0.875rem;letter-spacing:0.01em;text-transform:none;text-decoration:none;border:none;cursor:pointer;box-shadow:0 0 24px rgba(207,10,10,.18);transition:background .3s,box-shadow .3s;}
 .btn-primary:hover{background:var(--black);}
-.btn-outline{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(207,10,10,.35);color:var(--red);padding:14px 28px;border-radius:3px;font-family:'Syne',sans-serif;font-weight:700;font-size:.75rem;letter-spacing:.15em;text-transform:uppercase;text-decoration:none;transition:background .3s,border-color .3s;}
-.btn-outline svg{width:16px;height:16px;flex-shrink:0;}
+.btn-outline{display:inline-flex;align-items:center;gap:0.5rem;border:1px solid rgba(207,10,10,.35);color:var(--red);padding:0.875rem 1.75rem;border-radius:0.1875rem;font-weight:600;font-size:0.875rem;letter-spacing:0.01em;text-transform:none;text-decoration:none;transition:background .3s,border-color .3s;}
+.btn-outline svg{width:1rem;height:1rem;flex-shrink:0;}
 .btn-outline:hover{background:rgba(207,10,10,.07);}
-.hero-stats{display:flex;gap:36px;align-items:flex-start;margin-top:40px;padding-top:32px;border-top:1px solid rgba(207,10,10,.18);opacity:0;}
-.hs-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800;color:var(--black);line-height:1;letter-spacing:-.03em;}
-.hs-lbl{font-size:.56rem;letter-spacing:.38em;text-transform:uppercase;color:rgba(0,0,0,.4);margin-top:4px;}
+.hero-stats{display:flex;gap:2.25rem;align-items:flex-start;margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(207,10,10,.18);opacity:0;}
+.hs-num{font-family:var(--font-sans);font-size:2.25rem;font-weight:700;color:var(--black);line-height:1;letter-spacing:-0.02em;}
+.hs-lbl{font-size:0.75rem;letter-spacing:0.05em;text-transform:none;color:rgba(0,0,0,.5);margin-top:0.25rem;}
 
 /* ── PHONE STACK — vraies images iPhone ── */
 .hero-visual{position:relative;display:flex;justify-content:center;align-items:center;opacity:0;}
@@ -149,124 +141,137 @@ nav.scrolled{background:rgba(238,238,238,0.98);box-shadow:0 2px 24px rgba(0,0,0,
 .phone-card:nth-child(2){animation:floatB 3.2s ease-in-out infinite;}
 .phone-card:nth-child(3){animation:floatC 4.2s ease-in-out infinite .4s;}
 /* Label */
-.phone-lbl{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;z-index:3;padding:8px 4px;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);color:rgba(255,255,255,.9);}
+.phone-lbl{position:absolute;bottom:0;left:0;right:0;text-align:center;font-size:0.625rem;letter-spacing:0.05em;text-transform:none;font-weight:600;z-index:3;padding:0.5rem 0.25rem;background:linear-gradient(to top,rgba(0,0,0,.75),transparent);color:rgba(255,255,255,.9);}
 /* Tags */
-.hero-tag{position:absolute;background:rgba(207,10,10,.9);color:#fff;padding:5px 12px;border-radius:3px;font-size:.6rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(4px);}
+.hero-tag{position:absolute;background:rgba(207,10,10,.9);color:#fff;padding:0.3125rem 0.75rem;border-radius:0.1875rem;font-size:0.6875rem;font-weight:700;letter-spacing:0.02em;text-transform:none;backdrop-filter:blur(4px);}
 .hero-tag.t1{top:8%;right:-5px;transform:rotate(3deg);}
 .hero-tag.t2{bottom:14%;left:-5px;transform:rotate(-2deg);background:rgba(0,0,0,0.75);}
 
 /* ── STRIP ── */
-.strip{background:var(--red);padding:18px 0;overflow:hidden;}
+.strip{background:var(--red);padding:1.125rem 0;overflow:hidden;}
 .strip-inner{display:flex;width:max-content;animation:marquee 20s linear infinite;}
 @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.strip-item{font-family:'Syne',sans-serif;font-size:.75rem;font-weight:800;color:rgba(255,255,255,.85);letter-spacing:.2em;text-transform:uppercase;padding:0 36px;white-space:nowrap;display:flex;align-items:center;gap:24px;}
-.strip-dot{width:5px;height:5px;background:#fff;border-radius:50%;opacity:.3;}
+.strip-item{font-family:var(--font-sans);font-size:0.8125rem;font-weight:700;color:rgba(255,255,255,.85);letter-spacing:0.1em;text-transform:uppercase;padding:0 2.25rem;white-space:nowrap;display:flex;align-items:center;gap:1.5rem;}
+.strip-dot{width:0.3125rem;height:0.3125rem;background:#fff;border-radius:50%;opacity:.3;}
 
 /* ── SECTIONS ── */
-section{padding:100px 52px;}
-.sec-label{font-size:.6rem;letter-spacing:.38em;text-transform:uppercase;color:var(--red);font-weight:700;font-style:italic;margin-bottom:12px;display:flex;align-items:center;gap:10px;}
+.section{
+  padding:6.25rem max(3.25rem, env(safe-area-inset-right)) 6.25rem max(3.25rem, env(safe-area-inset-left));
+}
+@media(max-width:768px){
+  .section{
+    padding:4rem max(1.5rem, env(safe-area-inset-right)) 4rem max(1.5rem, env(safe-area-inset-left));
+  }
+}
+.sec-label{font-size:0.875rem;letter-spacing:0.02em;text-transform:none;color:var(--red);font-weight:600;margin-bottom:0.75rem;display:flex;align-items:center;gap:0.625rem;}
 .sec-label::before{content:'//';opacity:.6;}
-.sec-title{font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(2.8rem,5.5vw,5.5rem);line-height:.92;letter-spacing:-.02em;margin-bottom:20px;}
+.sec-title{font-family:var(--font-sans);font-weight:700;font-size:clamp(2.8rem,5.5vw,5.5rem);line-height:1.2;letter-spacing:-0.01em;margin-bottom:1.25rem;}
 .sec-title .dim{color:rgba(0,0,0,.12);}
 
 /* ── PRESTATIONS ── */
 #prestations{background:var(--bg2);}
-.prest-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;margin-top:56px;}
-.prest-card{padding:52px 44px;position:relative;overflow:hidden;transition:background .4s;}
+.prest-grid{display:grid;grid-template-columns:1fr 1fr;gap:0.125rem;margin-top:3.5rem;}
+.prest-card{padding:3.25rem 2.75rem;position:relative;overflow:hidden;transition:background .4s;}
 .prest-card:first-child{background:#E2E2E2;}
 .prest-card:last-child{background:linear-gradient(135deg,#D8D8D8,#E8D8D0);}
-.prest-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;}
+.prest-card::before{content:'';position:absolute;top:0;left:0;right:0;height:0.125rem;}
 .prest-card:first-child::before{background:var(--red);}
 .prest-card:last-child::before{background:var(--orange);}
-.prest-ghost{position:absolute;top:16px;right:24px;font-family:'Syne',sans-serif;font-size:7rem;font-weight:800;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;user-select:none;}
+.prest-ghost{position:absolute;top:1rem;right:1.5rem;font-family:var(--font-sans);font-size:7rem;font-weight:700;color:rgba(0,0,0,.04);line-height:1;pointer-events:none;user-select:none;}
 /* SVG icon dans le rond */
-.prest-icon{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:22px;border:1px solid;}
-.prest-icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.prest-icon{width:3.375rem;height:3.375rem;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1.375rem;border:1px solid;}
+.prest-icon svg{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
 .prest-card:first-child .prest-icon{background:rgba(207,10,10,.1);border-color:rgba(207,10,10,.25);color:var(--red);}
 .prest-card:last-child .prest-icon{background:rgba(0,0,0,.06);border-color:rgba(0,0,0,.18);color:var(--black);}
-.prest-title{font-family:'Syne',sans-serif;font-weight:800;font-size:1.8rem;margin-bottom:14px;}
+.prest-title{font-family:var(--font-sans);font-weight:700;font-size:1.75rem;line-height:1.2;margin-bottom:0.875rem;}
 .prest-card:first-child .prest-title{color:var(--red);}
 .prest-card:last-child .prest-title{color:var(--black);}
-.prest-desc{font-size:.9rem;color:var(--muted);line-height:1.75;margin-bottom:28px;}
-.prest-list{list-style:none;margin-bottom:34px;}
-.prest-list li{font-size:.85rem;color:var(--black);padding:9px 0;border-bottom:1px solid rgba(0,0,0,.07);display:flex;align-items:center;gap:10px;}
-.prest-list li::before{content:'→';font-size:.78rem;color:var(--citron);}
+.prest-desc{font-size:1rem;color:var(--muted);line-height:1.5;margin-bottom:1.75rem;}
+.prest-list{list-style:none;margin-bottom:2.125rem;}
+.prest-list li{font-size:0.9375rem;color:var(--black);padding:0.5625rem 0;border-bottom:1px solid rgba(0,0,0,.07);display:flex;align-items:center;gap:0.625rem;}
+.prest-list li::before{content:'→';font-size:0.875rem;color:var(--citron);}
 
 /* Catalogue: see scrolling infinite section below */
 /* ── VEDETTES — mini phone mockup CSS ── */
 #vedettes{background:var(--bg2);position:relative;overflow:hidden;}
-.vedettes-glow-l{position:absolute;left:-200px;top:50%;transform:translateY(-50%);width:500px;height:500px;background:radial-gradient(ellipse,rgba(207,10,10,.08),transparent 70%);pointer-events:none;}
-.vedettes-glow-r{position:absolute;right:-200px;top:50%;transform:translateY(-50%);width:500px;height:500px;background:radial-gradient(ellipse,rgba(143,171,212,.08),transparent 70%);pointer-events:none;}
-.vedettes-hd{text-align:center;margin-bottom:72px;position:relative;z-index:1;}
-.vedettes-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;align-items:flex-end;max-width:1100px;margin:0 auto;position:relative;z-index:1;}
-.ved-card{padding:36px 28px;background:rgba(255,255,255,.5);backdrop-filter:blur(8px);border:1px solid rgba(207,10,10,.15);text-align:center;transition:transform .4s;position:relative;overflow:hidden;}
-.ved-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:rgba(207,10,10,.2);}
-.ved-card:nth-child(2){border-color:rgba(207,10,10,.35);background:linear-gradient(180deg,#d0d8e8,rgba(255,255,255,.6));transform:translateY(-28px);box-shadow:0 0 50px rgba(207,10,10,.08);}
+.vedettes-glow-l{position:absolute;left:-12.5rem;top:50%;transform:translateY(-50%);width:31.25rem;height:31.25rem;background:radial-gradient(ellipse,rgba(207,10,10,.08),transparent 70%);pointer-events:none;}
+.vedettes-glow-r{position:absolute;right:-12.5rem;top:50%;transform:translateY(-50%);width:31.25rem;height:31.25rem;background:radial-gradient(ellipse,rgba(143,171,212,.08),transparent 70%);pointer-events:none;}
+.vedettes-hd{text-align:center;margin-bottom:4.5rem;position:relative;z-index:1;}
+.vedettes-grid{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:0;align-items:flex-end;max-width:68.75rem;margin:0 auto;position:relative;z-index:1;}
+.ved-card{padding:2.25rem 1.75rem;background:rgba(255,255,255,.5);backdrop-filter:blur(8px);border:1px solid rgba(207,10,10,.15);text-align:center;transition:transform .4s;position:relative;overflow:hidden;}
+.ved-card::before{content:'';position:absolute;top:0;left:0;right:0;height:0.125rem;background:rgba(207,10,10,.2);}
+.ved-card:nth-child(2){border-color:rgba(207,10,10,.35);background:linear-gradient(180deg,#d0d8e8,rgba(255,255,255,.6));transform:translateY(-1.75rem);box-shadow:0 0 50px rgba(207,10,10,.08);}
 .ved-card:nth-child(2)::before{background:var(--red);}
 /* Mini phone mockup dans vedettes */
-.ved-phone-wrap{display:flex;justify-content:center;margin-bottom:18px;}
-.ved-phone{width:62px;height:120px;border-radius:16px;position:relative;overflow:hidden;border:1.5px solid rgba(207,10,10,.3);box-shadow:0 6px 20px rgba(207,10,10,.15);}
+.ved-phone-wrap{display:flex;justify-content:center;margin-bottom:1.125rem;}
+.ved-phone{width:3.875rem;height:7.5rem;border-radius:1rem;position:relative;overflow:hidden;border:1.5px solid rgba(207,10,10,.3);box-shadow:0 6px 20px rgba(207,10,10,.15);}
 .ved-card:nth-child(1) .ved-phone,.ved-card:nth-child(3) .ved-phone{background:linear-gradient(145deg,#c8d8e8,#a0bcd4);}
 .ved-card:nth-child(2) .ved-phone{background:linear-gradient(145deg,#4A70A9,#2d5080);border-color:rgba(207,10,10,.6);box-shadow:0 8px 28px rgba(207,10,10,.3);}
-.ved-phone .pm-di{top:8px;width:32px;height:7px;}
-.ved-phone .pm-screen{inset:20px 5px 8px;border-radius:10px;padding:5px;gap:3px;}
-.ved-phone .pm-row{height:3px;}
-.ved-phone .pm-home{width:24px;height:2px;bottom:4px;}
-.ved-model{font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;color:var(--black);margin-bottom:6px;}
+.ved-phone .pm-di{top:0.5rem;width:2rem;height:0.4375rem;}
+.ved-phone .pm-screen{inset:1.25rem 0.3125rem 0.5rem;border-radius:0.625rem;padding:0.3125rem;gap:0.1875rem;}
+.ved-phone .pm-row{height:0.1875rem;}
+.ved-phone .pm-home{width:1.5rem;height:0.125rem;bottom:0.25rem;}
+.ved-model{font-family:var(--font-sans);font-weight:700;font-size:1.125rem;line-height:1.2;color:var(--black);margin-bottom:0.375rem;}
 .ved-card:nth-child(2) .ved-model{color:var(--red);}
-.ved-spec{font-size:.75rem;color:var(--muted);margin-bottom:18px;line-height:1.6;}
-.ved-badge{display:inline-block;background:rgba(207,10,10,.1);color:var(--red);border:1px solid rgba(207,10,10,.25);padding:4px 12px;border-radius:2px;font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:20px;}
+.ved-spec{font-size:0.875rem;color:var(--muted);margin-bottom:1.125rem;line-height:1.5;}
+.ved-badge{display:inline-block;background:rgba(207,10,10,.1);color:var(--red);border:1px solid rgba(207,10,10,.25);padding:0.25rem 0.75rem;border-radius:0.125rem;font-size:0.625rem;font-weight:700;letter-spacing:0.05em;text-transform:none;margin-bottom:1.25rem;}
 .ved-card:nth-child(2) .ved-badge{background:rgba(207,10,10,.15);border-color:rgba(207,10,10,.45);}
-.btn-wa{display:inline-flex;align-items:center;gap:7px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:11px 20px;border-radius:4px;font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .25s,box-shadow .3s;}
+.btn-wa{display:inline-flex;align-items:center;gap:0.4375rem;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:0.6875rem 1.25rem;border-radius:0.25rem;font-weight:600;font-size:0.75rem;letter-spacing:0.01em;text-transform:none;text-decoration:none;transition:transform .25s,box-shadow .3s;}
 .btn-wa:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(37,211,102,.3);}
-.btn-wa-lg{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:16px 36px;border-radius:4px;font-family:'Syne',sans-serif;font-weight:700;font-size:.85rem;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:transform .25s,box-shadow .3s;box-shadow:0 0 40px rgba(37,211,102,.18);}
+.btn-wa-lg{display:inline-flex;align-items:center;gap:0.625rem;background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;padding:1rem 2.25rem;border-radius:0.25rem;font-weight:600;font-size:0.9375rem;letter-spacing:0.01em;text-transform:none;text-decoration:none;transition:transform .25s,box-shadow .3s;box-shadow:0 0 40px rgba(37,211,102,.18);}
 .btn-wa-lg:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(37,211,102,.38);}
-.vedettes-cta{text-align:center;margin-top:24px;position:relative;z-index:1;}
+.vedettes-cta{text-align:center;margin-top:1.5rem;position:relative;z-index:1;}
 
 /* ── AVIS — content-visibility pour lazy render ── */
-#avis{background:var(--bg);overflow:hidden;content-visibility:auto;contain-intrinsic-size:0 600px;}
+#avis{background:var(--bg);overflow:hidden;content-visibility:auto;contain-intrinsic-size:0 37.5rem;}
 .avis-track{display:flex;gap:18px;width:max-content;animation:slideAvis 32s linear infinite;}
 .avis-track:hover{animation-play-state:paused;}
 @keyframes slideAvis{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-.avis-wrap{overflow:hidden;margin-top:56px;}
-.avis-card{width:310px;flex-shrink:0;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border:1px solid rgba(207,10,10,.13);padding:26px 22px;border-radius:12px;}
-.avis-stars{color:var(--red);font-size:.8rem;margin-bottom:10px;letter-spacing:2px;}
-.avis-text{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:14px;font-style:italic;}
-.avis-author{display:flex;align-items:center;gap:10px;}
-.avis-av{width:34px;height:34px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:.9rem;border:1px solid rgba(207,10,10,.2);}
-.avis-name{font-size:.8rem;font-weight:600;color:var(--black);}
-.avis-role{font-size:.68rem;color:rgba(0,0,0,.35);}
+.avis-wrap{overflow:hidden;margin-top:3.5rem;}
+.avis-card{width:19.375rem;flex-shrink:0;background:rgba(255,255,255,.6);backdrop-filter:blur(8px);border:1px solid rgba(207,10,10,.13);padding:1.625rem 1.375rem;border-radius:0.75rem;}
+.avis-stars{color:var(--red);font-size:0.875rem;margin-bottom:0.625rem;letter-spacing:0.125rem;}
+.avis-text{font-size:0.9375rem;color:var(--muted);line-height:1.5;margin-bottom:0.875rem;font-style:italic;}
+.avis-author{display:flex;align-items:center;gap:0.625rem;}
+.avis-av{width:2.125rem;height:2.125rem;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1rem;border:1px solid rgba(207,10,10,.2);}
+.avis-name{font-size:0.875rem;font-weight:600;color:var(--black);}
+.avis-role{font-size:0.75rem;color:rgba(0,0,0,.35);}
 
 /* ── FOOTER — content-visibility pour lazy render ── */
-footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72px 52px 36px;content-visibility:auto;contain-intrinsic-size:0 500px;}
-.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:44px;margin-bottom:56px;max-width:1200px;margin-left:auto;margin-right:auto;}
-.footer-brand .fb-logo{margin-bottom:14px;}
-.fb-name{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;}
+footer{
+  background:var(--bg2);
+  border-top:1px solid rgba(207,10,10,.1);
+  padding:4.5rem max(3.25rem, env(safe-area-inset-right)) 2.25rem max(3.25rem, env(safe-area-inset-left));
+  content-visibility:auto;
+  contain-intrinsic-size:0 31.25rem;
+}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2.75rem;margin-bottom:3.5rem;max-width:75rem;margin-left:auto;margin-right:auto;}
+.footer-brand .fb-logo{margin-bottom:0.875rem;}
+.fb-name{font-family:var(--font-sans);font-weight:700;font-size:1.125rem;line-height:1.2;}
 .fb-name .s{color:var(--citron);}.fb-name .b{color:var(--jaune);}
-.footer-brand p{font-size:.82rem;color:var(--muted);line-height:1.75;max-width:270px;margin-bottom:22px;}
-.socials{display:flex;gap:9px;}
+.footer-brand p{font-size:0.875rem;color:var(--muted);line-height:1.5;max-width:16.875rem;margin-bottom:1.375rem;}
+.socials{display:flex;gap:0.5625rem;}
 /* Boutons socials — SVG inline */
-.soc-btn{width:36px;height:36px;border-radius:3px;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--red);transition:background .25s,border-color .25s,transform .2s;}
-.soc-btn svg{width:16px;height:16px;fill:currentColor;}
+.soc-btn{width:2.25rem;height:2.25rem;border-radius:0.1875rem;background:var(--bg3);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--red);transition:background .25s,border-color .25s,transform .2s;}
+.soc-btn svg{width:1rem;height:1rem;fill:currentColor;}
 .soc-btn:hover{background:var(--red);border-color:var(--red);color:#fff;transform:translateY(-2px);}
-.footer-col h4{font-family:'Syne',sans-serif;font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--black);margin-bottom:18px;}
-.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
-.footer-col ul li a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .3s;}
+.footer-col h4{font-family:var(--font-sans);font-weight:700;font-size:0.875rem;letter-spacing:0.02em;text-transform:none;color:var(--black);margin-bottom:1.125rem;}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:0.5625rem;}
+.footer-col ul li a{font-size:0.875rem;color:var(--muted);text-decoration:none;transition:color .3s;}
 .footer-col ul li a:hover{color:var(--red);}
-.fct{display:flex;align-items:center;gap:9px;font-size:.82rem;color:var(--muted);margin-bottom:10px;}
+.fct{display:flex;align-items:center;gap:0.5625rem;font-size:0.875rem;color:var(--muted);margin-bottom:0.625rem;}
 .fct a{color:var(--muted);text-decoration:none;transition:color .3s;}
 .fct a:hover{color:var(--red);}
 /* Contact icons — SVG stroke */
-.fct-icon{width:30px;height:30px;border-radius:3px;background:rgba(207,10,10,.08);border:1px solid rgba(207,10,10,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--red);}
-.fct-icon svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
-.map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;align-items:center;max-width:1200px;margin-left:auto;margin-right:auto;}
-.map-frame{height:200px;border-radius:4px;overflow:hidden;border:1px solid rgba(207,10,10,.18);background:var(--bg3);display:flex;align-items:center;justify-content:center;text-align:center;}
-.map-ph p{font-size:.72rem;color:var(--muted);margin-top:8px;}
-.map-info h3{font-family:'Syne',sans-serif;font-weight:800;font-size:1.3rem;color:var(--black);margin-bottom:10px;}
-.map-info p{font-size:.85rem;color:var(--muted);line-height:1.7;margin-bottom:14px;}
-.map-info small{font-size:.75rem;color:rgba(0,0,0,.35);}
-.footer-bar{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding-top:28px;border-top:1px solid rgba(207,10,10,.1);}
-.fcopy{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color:rgba(0,0,0,.3);}
+.fct-icon{width:1.875rem;height:1.875rem;border-radius:0.1875rem;background:rgba(207,10,10,.08);border:1px solid rgba(207,10,10,.18);display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--red);}
+.fct-icon svg{width:0.875rem;height:0.875rem;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.map-wrap{display:grid;grid-template-columns:1fr 1fr;gap:1.75rem;margin-top:2.75rem;align-items:center;max-width:75rem;margin-left:auto;margin-right:auto;}
+.map-frame{height:12.5rem;border-radius:0.25rem;overflow:hidden;border:1px solid rgba(207,10,10,.18);background:var(--bg3);display:flex;align-items:center;justify-content:center;text-align:center;}
+.map-ph p{font-size:0.75rem;color:var(--muted);margin-top:0.5rem;}
+.map-info h3{font-family:var(--font-sans);font-weight:700;font-size:1.5rem;line-height:1.2;color:var(--black);margin-bottom:0.625rem;}
+.map-info p{font-size:0.9375rem;color:var(--muted);line-height:1.5;margin-bottom:0.875rem;}
+.map-info small{font-size:0.8125rem;color:rgba(0,0,0,.35);}
+.footer-bar{max-width:75rem;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.625rem;padding-top:1.75rem;border-top:1px solid rgba(207,10,10,.1);}
+.fcopy{font-size:0.75rem;letter-spacing:0.02em;text-transform:none;color:rgba(0,0,0,.3);}
 .fcopy span{color:var(--red);}
 
 /* ── CAROUSEL HERO ── */
@@ -278,16 +283,32 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 /* Overlay gradient */
 .car-slide::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,0,0,.72) 0%,rgba(207,10,10,.08) 50%,rgba(0,0,0,.55) 100%);}
 /* Label sur chaque slide */
-.car-label{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:32px 52px;background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 100%);}
-.car-label-tag{font-size:.52rem;letter-spacing:.38em;text-transform:uppercase;color:var(--orange);font-weight:700;font-family:'Syne',sans-serif;margin-bottom:6px;}
-.car-label-name{font-family:'Syne',sans-serif;font-size:clamp(1.2rem,3vw,2rem);font-weight:800;color:#fff;letter-spacing:-.01em;line-height:1.1;}
-.car-label-sub{font-size:.75rem;color:rgba(255,255,255,.55);margin-top:4px;}
+.car-label{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  z-index:2;
+  padding:2rem max(3.25rem, env(safe-area-inset-right)) 2rem max(3.25rem, env(safe-area-inset-left));
+  background:linear-gradient(to top,rgba(0,0,0,.85) 0%,transparent 100%);
+}
+.car-label-tag{font-size:0.75rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--orange);font-weight:600;font-family:var(--font-sans);margin-bottom:0.375rem;}
+.car-label-name{font-family:var(--font-sans);font-size:clamp(1.2rem,3vw,2rem);font-weight:700;color:#fff;letter-spacing:-0.01em;line-height:1.2;}
+.car-label-sub{font-size:0.875rem;color:rgba(255,255,255,.55);margin-top:0.25rem;}
 /* Dots navigation */
-.car-dots{position:absolute;bottom:28px;right:52px;z-index:10;display:flex;gap:8px;align-items:center;}
-.car-dot{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .4s;border:none;padding:0;}
-.car-dot.active{width:28px;border-radius:4px;background:var(--red);}
+.car-dots{
+  position:absolute;
+  bottom:max(1.75rem, calc(env(safe-area-inset-bottom) + 1.75rem));
+  right:max(3.25rem, env(safe-area-inset-right));
+  z-index:10;
+  display:flex;
+  gap:0.5rem;
+  align-items:center;
+}
+.car-dot{width:0.375rem;height:0.375rem;border-radius:50%;background:rgba(255,255,255,.3);cursor:pointer;transition:all .4s;border:none;padding:0;}
+.car-dot.active{width:1.75rem;border-radius:0.25rem;background:var(--red);}
 /* Prev/Next arrows */
-.car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,border-color .3s;backdrop-filter:blur(8px);}
+.car-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:10;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);color:#fff;width:2.75rem;height:2.75rem;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:background .3s,border-color .3s;backdrop-filter:blur(8px);}
 .car-arrow:hover{background:rgba(207,10,10,.5);border-color:rgba(207,10,10,.7);}
 .car-arrow.prev{left:24px;}
 .car-arrow.next{right:24px;}
@@ -295,13 +316,13 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 /* Progress bar */
 .car-progress{position:absolute;bottom:0;left:0;height:2px;background:linear-gradient(to right,var(--red),var(--orange));z-index:10;transition:width linear;}
 /* Scroll hint */
-.scroll-hint{position:absolute;bottom:36px;left:52px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;z-index:10;pointer-events:none;animation:fadeHint 3s ease-in-out 2.5s both;}
+.scroll-hint{position:absolute;bottom:2.25rem;left:3.25rem;display:flex;flex-direction:column;align-items:flex-start;gap:0.5rem;z-index:10;pointer-events:none;animation:fadeHint 3s ease-in-out 2.5s both;}
 @keyframes fadeHint{0%{opacity:0;transform:translateY(10px);}30%{opacity:1;transform:translateY(0);}70%{opacity:1;}100%{opacity:0;}}
-.scroll-hint span{font-size:.52rem;letter-spacing:.35em;text-transform:uppercase;color:rgba(255,200,100,.7);font-weight:600;font-family:'Syne',sans-serif;}
-.scroll-arrow{width:1px;height:32px;background:linear-gradient(to bottom,transparent,rgba(220,95,0,.7));animation:scrollLine 1.8s ease-in-out infinite;}
+.scroll-hint span{font-size:0.625rem;letter-spacing:0.1em;text-transform:none;color:rgba(255,200,100,.7);font-weight:600;font-family:var(--font-sans);}
+.scroll-arrow{width:0.0625rem;height:2rem;background:linear-gradient(to bottom,transparent,rgba(220,95,0,.7));animation:scrollLine 1.8s ease-in-out infinite;}
 @keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top;}50%{transform:scaleY(1);transform-origin:top;}50.01%{transform-origin:bottom;}100%{transform:scaleY(0);transform-origin:bottom;}}
 /* Counter */
-.car-counter{position:absolute;top:90px;right:52px;z-index:10;font-family:'Syne',sans-serif;font-size:.65rem;font-weight:800;letter-spacing:.2em;color:rgba(255,255,255,.4);}
+.car-counter{position:absolute;top:5.625rem;right:3.25rem;z-index:10;font-family:var(--font-sans);font-size:0.75rem;font-weight:700;letter-spacing:0.1em;color:rgba(255,255,255,.4);}
 .car-counter .cur{color:#fff;}
 @media(max-width:560px){
   #hero-carousel{height:70vh;min-height:420px;}
@@ -402,22 +423,25 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 .cat-cta{padding:0 52px;}
 
 /* Band wrapper */
-.sc-band{width:100%;overflow:hidden;position:relative;}
+.sc-band{width:100%;overflow-x:auto;position:relative;scroll-behavior:smooth;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none;}
+.sc-band::-webkit-scrollbar{display:none;}
 .sc-band::before,.sc-band::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none;}
 .sc-band::before{left:0;background:linear-gradient(to right,#0A0A0A,transparent);}
 .sc-band::after{right:0;background:linear-gradient(to left,#0A0A0A,transparent);}
 
-/* Scrolling track */
-.sc-track{display:flex;gap:20px;width:max-content;will-change:transform;}
-.sc-band[data-dir="ltr"] .sc-track{animation:scrollLTR 50s linear infinite;}
-.sc-band[data-dir="rtl"] .sc-track{animation:scrollRTL 50s linear infinite;}
-.sc-band:hover .sc-track{animation-play-state:paused;}
+/* Navigation Buttons */
+.sc-rel-wrap{position:relative;width:100%;}
+.cat-nav-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:44px;height:44px;background:rgba(207,10,10,0.85);color:white;border:none;border-radius:50%;cursor:pointer;font-size:24px;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 4px 12px rgba(0,0,0,0.5);}
+.cat-nav-btn:hover{background:var(--black);scale:1.1;}
+.cat-nav-btn.prev{left:20px;}
+.cat-nav-btn.next{right:20px;}
+@media(max-width:768px){.cat-nav-btn{width:36px;height:36px;font-size:18px;}}
 
-@keyframes scrollLTR{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-@keyframes scrollRTL{from{transform:translateX(-50%);}to{transform:translateX(0);}}
+/* Scrolling track */
+.sc-track{display:flex;gap:20px;width:max-content;padding:10px 0;}
 
 /* Product card */
-.sc-card{flex-shrink:0;width:280px;background:#111111;border:1px solid rgba(207,10,10,.18);border-radius:16px;overflow:hidden;transition:border-color .35s,box-shadow .35s,transform .35s;cursor:pointer;}
+.sc-card{flex-shrink:0;width:280px;background:#111111;border:1px solid rgba(207,10,10,.18);border-radius:16px;overflow:hidden;transition:border-color .35s,box-shadow .35s,transform .35s;cursor:pointer;scroll-snap-align:start;}
 .sc-card:hover{border-color:rgba(207,10,10,.65);box-shadow:0 0 40px rgba(207,10,10,.15),0 20px 50px rgba(0,0,0,.5);transform:translateY(-6px);}
 
 /* Image wrapper */
@@ -456,8 +480,8 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 <div class="cur-ring" id="cur-ring"></div>
 
 <div id="loader">
-  <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="Success Business" style="height:64px;width:64px;object-fit:contain;border-radius:8px;opacity:0;transform:scale(.85);transition:opacity .5s,transform .5s;" id="loader-logo">
-  <div class="ld-logo" style="font-size:clamp(1.2rem,3vw,1.8rem);"><span class="s">SUCCESS</span> <span class="b">BUSINESS</span></div>
+  <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="SUCCÈS BUSINESS" style="height:64px;width:64px;object-fit:contain;border-radius:8px;opacity:0;transform:scale(.85);transition:opacity .5s,transform .5s;" id="loader-logo">
+  <div class="ld-logo" style="font-size:clamp(1.2rem,3vw,1.8rem);"><span class="s">SUCCÈS</span> <span class="b">BUSINESS</span></div>
   <div class="ld-track"><div class="ld-fill" id="ld-fill"></div></div>
   <div class="ld-sub">Smartphones • Tech Premium • Cotonou</div>
 </div>
@@ -465,9 +489,9 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 <!-- NAV -->
 <nav id="main-nav">
   <a href="#hero" class="nav-brand">
-    <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="Success Business Logo" class="nav-logo-img">
+    <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="SUCCÈS BUSINESS Logo" class="nav-logo-img">
     <div class="nav-logo-text">
-      <div class="nav-logo-name"><span>Success</span> Business</div>
+      <div class="nav-logo-name"><span>SUCCÈS</span> BUSINESS</div>
     </div>
   </a>
   <ul class="nav-links" id="nav-links">
@@ -491,14 +515,14 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 </nav>
 
 <!-- CAROUSEL HERO — remplace l'animation 3D Spline -->
-<div id="hero-carousel" aria-label="Carousel produits Success Business">
+<div id="hero-carousel" aria-label="Carousel produits SUCCÈS BUSINESS">
 
   <!-- TRACK -->
   <div class="car-track" id="car-track">
 
     <!-- Slide 1 — iPhone 15 & 16 Pro Max -->
     <div class="car-slide active">
-      <img src="image/téléchargement (13).jpg" alt="iPhone 15 Pro Max vs iPhone 16 Pro Max" loading="eager">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone-comparison-hero.jpg" alt="iPhone 15 Pro Max vs iPhone 16 Pro Max" loading="eager">
       <div class="car-label">
         <div class="car-label-tag">// Comparatif · Nouveauté</div>
         <div class="car-label-name">iPhone 15 Pro Max vs 16 Pro Max</div>
@@ -508,7 +532,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 2 — iPhone Pro Evolution -->
     <div class="car-slide">
-      <img src="image/b0c4faf3-c060-4627-98d2-7c5ba80a2b5c.jpg" alt="Évolution iPhone Pro X au 16 Pro" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone-evolution-lineup.jpg" alt="Évolution iPhone Pro X au 16 Pro" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Catalogue · iPhone Pro</div>
         <div class="car-label-name">L'évolution iPhone Pro — X au 16 Pro</div>
@@ -518,7 +542,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 3 — Galaxy S25 -->
     <div class="car-slide">
-      <img src="image/c7711804-78bc-47e7-aa00-92bb9f2b74b6.jpg" alt="Samsung Galaxy S25" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/samsung-s25-banner.jpg" alt="Samsung Galaxy S25" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Nouveau · Samsung</div>
         <div class="car-label-name">Samsung Galaxy S25</div>
@@ -528,7 +552,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 4 — Galaxy A56 -->
     <div class="car-slide">
-      <img src="image/c7711804-78bc-47e7-aa00-92bb9f2b74b6.jpg" alt="Samsung Galaxy A56 caractéristiques" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/samsung-a56-banner.jpg" alt="Samsung Galaxy A56 caractéristiques" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Bientôt disponible · Samsung</div>
         <div class="car-label-name">Samsung Galaxy A56</div>
@@ -538,7 +562,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 5 — JBL Speakers -->
     <div class="car-slide">
-      <img src="image/e1d89c91-3c76-4545-94d5-db0de9c0c173.jpg" alt="Enceintes JBL Flip 6, Charge 5, Clip 5" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/jbl-lifestyle-banner.jpg" alt="Enceintes JBL Flip 6, Charge 5, Clip 5" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Audio · JBL by Harman</div>
         <div class="car-label-name">JBL Flip 6 · Charge 5 · Clip 5</div>
@@ -548,7 +572,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 6 — Harman Kardon Onyx Studio 9 -->
     <div class="car-slide">
-      <img src="image/e79bb8df-66ce-4f3b-a01b-32cedc7cd7e2.jpg" alt="Harman Kardon Onyx Studio 9" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/harman-kardon-onyx-9.jpg" alt="Harman Kardon Onyx Studio 9" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Audio Premium · Harman/Kardon</div>
         <div class="car-label-name">Harman/Kardon Onyx Studio 9</div>
@@ -558,7 +582,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 7 — iPhone 16 Pro Max (Unsplash) -->
     <div class="car-slide">
-      <img src="image/ec24e78f-8d16-4d14-8301-01c10e1bd592.jpg" alt="iPhone 16 Pro Max Titane" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16promax-desert-banner.jpg" alt="iPhone 16 Pro Max Titane" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Vedette · iPhone</div>
         <div class="car-label-name">iPhone 16 Pro Max</div>
@@ -568,7 +592,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 
     <!-- Slide 8 — MacBook Air M3 (Unsplash) -->
     <div class="car-slide">
-      <img src="image/f3229468-5a74-4751-b5d5-e20d039e4ca8.jpg" alt="MacBook Air M3" loading="lazy">
+      <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/macbook-air-m3-banner.jpg" alt="MacBook Air M3" loading="lazy">
       <div class="car-label">
         <div class="car-label-tag">// Apple · Mac</div>
         <div class="car-label-name">MacBook Air M3</div>
@@ -605,43 +629,36 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
   <!-- AJOUT : particules scintillantes -->
   <canvas id="hero-particles"></canvas>
   <div class="hero-bg-glow"></div>
-  <div class="hero-grid-lines"></div>
   <div class="hero-inner">
     <div>
       <div class="hero-badge" id="h-badge">✦ Bénin's Premier Tech Store</div>
       <h1 class="hero-title" id="h-title">L'ÉLÉGANCE<br><span class="cit">CONNECTÉE</span><br><span class="jau">.</span></h1>
-      <p class="hero-desc" id="h-desc">Vente, échange et troque de smartphones premium. Les meilleurs iPhones du marché — certifiés, garantis, livrés à Cotonou.</p>
-      <div class="hero-btns" id="h-btns">
-        <a href="#catalogue" class="btn-primary">Voir le catalogue →</a>
-        <a href="troc.html" class="btn-outline">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
-          Troquer mon iPhone
-        </a>
-      </div>
+      <p class="hero-desc" id="h-desc"><h3>VENTE</h3><br><h4>Reprise d'appareils certifiés</h4><br><h5>Réparation logicielle et matérielle</h5><br><h6>Services après vente</h6><br><h6>Livraison partout</h6></p>
+      
       <div class="hero-stats" id="h-stats">
         <div><div class="hs-num" data-target="500" data-suffix="+">500+</div><div class="hs-lbl">Clients satisfaits</div></div>
-        <div><div class="hs-num" data-target="50" data-suffix="+">50+</div><div class="hs-lbl">Modèles en stock</div></div>
-        <div><div class="hs-num" data-target="24" data-suffix="h">24h</div><div class="hs-lbl">Livraison Cotonou</div></div>
+
+        <div><div class="hs-num" data-target="72" data-suffix="h">72h</div><div class="hs-lbl">Livraison Cotonou</div></div>
       </div>
     </div>
 
     <!-- IPHONES HERO — images réelles avec animation flottante -->
     <div class="hero-visual" id="h-visual">
       <div class="phone-stack">
-        <!-- phone gauche — iPhone 14 Pro -->
+        <!-- phone gauche — iPhone 15 -->
         <div class="phone-card">
-          <img src="image/14 pro.png" alt="iPhone 14 Pro" class="phone-real-img">
-          <div class="phone-lbl">iPhone 14 Pro</div>
+          <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15-black.png" alt="iPhone 15 Noir Sidéral - Success Business" class="phone-real-img">
+          <div class="phone-lbl">iPhone 15</div>
         </div>
-        <!-- phone centre vedette — iPhone 16 Pro -->
+        <!-- phone centre vedette — iPhone 15 Pro -->
         <div class="phone-card">
-          <img src="image/Capture d'écran 2026-03-21 175354.png" alt="iPhone 16 Pro Max" class="phone-real-img">
-          <div class="phone-lbl">iPhone 16 Pro</div>
+          <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15pro-natural.png" alt="iPhone 15 Pro Titane Naturel - Success Business" class="phone-real-img">
+          <div class="phone-lbl">iPhone 15 Pro </div>
         </div>
-        <!-- phone droite — iPhone 15 Pro -->
+        <!-- phone droite — iPhone 15 Pro Max -->
         <div class="phone-card">
-          <img src="image/iphone 15.png" alt="iPhone 15 Pro" class="phone-real-img">
-          <div class="phone-lbl">iPhone 15 Pro</div>
+          <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15promax-natural.png" alt="iPhone 15 Pro Max Titane Naturel - Success Business" class="phone-real-img">
+          <div class="phone-lbl">iPhone 15 Pro Max</div>
         </div>
       </div>
       <div class="hero-tag t1">✓ Garantie</div>
@@ -653,12 +670,12 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 <!-- STRIP -->
 <div class="strip">
   <div class="strip-inner">
-    <div class="strip-item">SUCCESS BUSINESS<span class="strip-dot"></span></div>
+    <div class="strip-item">SUCCÈS BUSINESS<span class="strip-dot"></span></div>
     <div class="strip-item">SMARTPHONES PREMIUM<span class="strip-dot"></span></div>
     <div class="strip-item">TROQUE & ÉCHANGE<span class="strip-dot"></span></div>
     <div class="strip-item">PRÉ-COMMANDE<span class="strip-dot"></span></div>
     <div class="strip-item">COTONOU BÉNIN<span class="strip-dot"></span></div>
-    <div class="strip-item">SUCCESS BUSINESS<span class="strip-dot"></span></div>
+    <div class="strip-item">SUCCÈS BUSINESS<span class="strip-dot"></span></div>
     <div class="strip-item">SMARTPHONES PREMIUM<span class="strip-dot"></span></div>
     <div class="strip-item">TROQUE & ÉCHANGE<span class="strip-dot"></span></div>
     <div class="strip-item">PRÉ-COMMANDE<span class="strip-dot"></span></div>
@@ -681,11 +698,11 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4zM3 6h18M16 10a4 4 0 01-8 0"/></svg>
         </div>
         <div class="prest-title">Achat Direct</div>
-        <p class="prest-desc">Parcourez notre catalogue et commandez directement. Tous nos appareils sont vérifiés, testés et garantis. Prix transparents, sans surprises.</p>
-        <ul class="prest-list">
-          <li>iPhone, Samsung, Xiaomi & toutes marques</li>
+        <p>Parcourez notre catalogue et commandez directement. Tous nos appareils sont vérifiés, certifiés et garantis à des prix compétitifs</p>
+        <ul class="prest-list"><br>
+          <li>iPhone, Samsung, Infinix, Xiaomi, huawei etc  ..</li>
           <li>Neufs & reconditionnés premium certifiés</li>
-          <li>Prix négociables & paiement flexible</li>
+          <li>Prix compétitifs & paiement flexible</li>
           <li>Livraison rapide à Cotonou & environs</li>
         </ul>
         <a href="#catalogue" class="btn-primary">Voir le catalogue →</a>
@@ -696,15 +713,15 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           <!-- Exchange arrows SVG -->
           <svg viewBox="0 0 24 24"><path d="M7 16V4m0 0L3 8m4-4l4 4M17 8v12m0 0l4-4m-4 4l-4-4"/></svg>
         </div>
-        <div class="prest-title">Troque / Échange</div>
-        <p class="prest-desc">Votre ancien smartphone a de la valeur. Échangez-le contre le modèle de vos rêves — estimation gratuite, transaction rapide et honnête.</p>
+        <div class="prest-title">Reprise / Échange</div>
+        <p class="prest-desc">Votre ancien smartphone a de la valeur. Échangez-le contre le modèle de vos rêves</p>
         <ul class="prest-list">
           <li>Estimation gratuite & immédiate</li>
           <li>Toutes marques acceptées (état correct)</li>
-          <li>Complément de prix négociable si besoin</li>
+          <li>Complément négociable</li>
           <li>Transaction sécurisée le jour même</li>
         </ul>
-        <a href="troc.html" class="btn-primary" style="background:var(--black);box-shadow:0 0 30px rgba(0,0,0,.12);">Initier un troque →</a>
+        <a href="troc.html" class="btn-primary" style="background:var(--black);box-shadow:0 0 30px rgba(0,0,0,.12);">Initier une reprise →</a>
       </div>
     </div>
   </div>
@@ -713,17 +730,20 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
 <!-- CATALOGUE SCROLLING INFINI -->
 <section id="catalogue">
   <div class="cat-intro reveal">
-    <div class="sec-label">// Catalogue 2026</div>
-    <h2 class="sec-title">LA COLLECTION<br><span class="dim">ULTIME.</span></h2>
-    <p class="cat-sub">Chaque appareil est certifié, testé et prêt à redéfinir votre quotidien. Survolez pour explorer.</p>
+    <div class="sec-label">Catalogue 2026</div>
+    <h2 class="sec-title">Notre COLLECTION</h2>
+    <p class="cat-sub">Chaque appareil est verifié, certifié, garanti et prêt à redéfinir votre quotidien. Survolez pour explorer.</p>
   </div>
 
   <!-- BANDE 1 — gauche → droite -->
-  <div class="sc-band" data-dir="ltr">
-    <div class="sc-track" id="sc-track-1">
+  <div class="sc-rel-wrap">
+    <button class="cat-nav-btn prev" onclick="scrollCat('band-1', -1)" aria-label="Précédent">‹</button>
+    <button class="cat-nav-btn next" onclick="scrollCat('band-1', 1)" aria-label="Suivant">›</button>
+    <div class="sc-band" id="band-1">
+      <div class="sc-track">
       <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=85&auto=format&fit=crop" alt="iPhone 16 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16promax-desert-side.png" alt="iPhone 16 Pro Max Titane Désert - Success Business" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -734,7 +754,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=400&q=85&auto=format&fit=crop" alt="iPhone 16 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16pro-desert.png" alt="iPhone 16 Pro Titane Désert - Success Business" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -745,7 +765,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=85&auto=format&fit=crop" alt="iPhone 15 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15promax-natural.png" alt="iPhone 15 Pro Max Titane Naturel - Success Business" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -756,7 +776,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy S25 Ultra" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/samsung-s25-ultra.png" alt="Samsung Galaxy S25 Ultra" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -767,7 +787,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=85&auto=format&fit=crop" alt="iPad Pro M4" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/ipad-pro-m4.png" alt="iPad Pro M4" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -778,7 +798,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400&q=85&auto=format&fit=crop" alt="Apple Watch Series 10" loading="lazy" class="sc-img">
+            <img src="https://www.apple.com/v/apple-watch-series-10/a/images/overview/select/product_s10__eb269v70u86u_large.png" alt="Apple Watch Series 10 Jet Black - Success Business" loading="lazy" class="sc-img" style="object-fit: contain; padding: 10px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -789,7 +809,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=85&auto=format&fit=crop" alt="iPhone 15 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15pro-blue.png" alt="iPhone 15 Pro Titane Bleu - Success Business" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -800,7 +820,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy Z Fold 6" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/zfold6.png" alt="Samsung Galaxy Z Fold 6" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -811,18 +831,18 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1669977820591-cd7f60c88c9e?w=400&q=85&auto=format&fit=crop" alt="iPhone 14 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone14promax.png" alt="iPhone 14 Pro Max" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro Max</div>
             <div class="sc-desc">Dynamic Island · Always-On Display · 48 MP · A16</div>
-            <a href="image/téléchargement (13).jpg" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
+            <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=85&auto=format&fit=crop" alt="MacBook Air M3" loading="lazy" class="sc-img">
+            <img src="https://www.apple.com/v/macbook-air/q/images/overview/select/product_air_m3__dq6m9k3o4u6u_large.png" alt="MacBook Air M3 Minuit - Success Business" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -833,7 +853,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&q=85&auto=format&fit=crop" alt="AirPods Pro 2" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/airpods-pro-2.png" alt="AirPods Pro 2" loading="lazy" class="sc-img" style="object-fit: contain; padding: 25px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -844,7 +864,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy S24+" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/s24-plus.png" alt="Samsung Galaxy S24+" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -856,7 +876,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
       <!-- Duplicate for seamless loop -->
       <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=85&auto=format&fit=crop" alt="iPhone 16 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16promax-desert-side.png" alt="iPhone 16 Pro Max Titane Désert" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -867,7 +887,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=400&q=85&auto=format&fit=crop" alt="iPhone 16 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16pro-desert.png" alt="iPhone 16 Pro Titane Désert" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -878,7 +898,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=85&auto=format&fit=crop" alt="iPhone 15 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15promax-natural.png" alt="iPhone 15 Pro Max Titane Naturel" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -889,7 +909,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy S25 Ultra" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/samsung-s25-ultra.png" alt="Samsung Galaxy S25 Ultra" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -900,7 +920,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=85&auto=format&fit=crop" alt="iPad Pro M4" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/ipad-pro-m4.png" alt="iPad Pro M4" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -911,7 +931,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1551816230-ef5deaed4a26?w=400&q=85&auto=format&fit=crop" alt="Apple Watch Series 10" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/apple-watch-s10.png" alt="Apple Watch Series 10 Jet Black" loading="lazy" class="sc-img" style="object-fit: contain; padding: 10px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -922,7 +942,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=85&auto=format&fit=crop" alt="iPhone 15 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15pro-blue.png" alt="iPhone 15 Pro Titane Bleu" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -933,7 +953,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy Z Fold 6" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/zfold6.png" alt="Samsung Galaxy Z Fold 6" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -944,18 +964,18 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="image/téléchargement (13).jpg" alt="iPhone 14 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone14promax.png" alt="iPhone 14 Pro Max" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro Max</div>
             <div class="sc-desc">Dynamic Island · Always-On Display · 48 MP · A16</div>
-            <a href="image/téléchargement (13).jpg" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
+            <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro%20Max" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=400&q=85&auto=format&fit=crop" alt="MacBook Air M3" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/macbook-air-m3.png" alt="MacBook Air M3 Minuit" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -966,7 +986,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1606220945770-b5b6c2c55bf1?w=400&q=85&auto=format&fit=crop" alt="AirPods Pro 2" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/airpods-pro-2.png" alt="AirPods Pro 2" loading="lazy" class="sc-img" style="object-fit: contain; padding: 25px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -977,7 +997,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy S24+" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/s24-plus.png" alt="Samsung Galaxy S24+" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -987,14 +1007,18 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           </div>
         </div>
     </div>
+    </div>
   </div>
 
   <!-- BANDE 2 — droite → gauche -->
-  <div class="sc-band" data-dir="rtl" style="margin-top:24px;">
-    <div class="sc-track" id="sc-track-2">
+  <div class="sc-rel-wrap" style="margin-top:24px;">
+    <button class="cat-nav-btn prev" onclick="scrollCat('band-2', -1)" aria-label="Précédent">‹</button>
+    <button class="cat-nav-btn next" onclick="scrollCat('band-2', 1)" aria-label="Suivant">›</button>
+    <div class="sc-band" id="band-2">
+      <div class="sc-track">
       <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1678911820864-e5c67e784e89?w=400&q=85&auto=format&fit=crop" alt="iPhone 14 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone14pro.png" alt="iPhone 14 Pro" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1005,7 +1029,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&q=85&auto=format&fit=crop" alt="Apple Watch Ultra 2" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/apple-watch-ultra-2.png" alt="Apple Watch Ultra 2" loading="lazy" class="sc-img" style="object-fit: contain; padding: 10px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1016,7 +1040,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=85&auto=format&fit=crop" alt="iPhone 13 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone13promax.png" alt="iPhone 13 Pro Max" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1027,7 +1051,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy A55" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/samsung-a55.png" alt="Samsung Galaxy A55" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1038,7 +1062,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=85&auto=format&fit=crop" alt="iPad Air M2" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/ipad-air-m2.png" alt="iPad Air M2" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1049,7 +1073,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=400&q=85&auto=format&fit=crop" alt="iPhone SE 4" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone-se-4.png" alt="iPhone SE 4" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1060,7 +1084,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy S23 Ultra" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/s23-ultra.png" alt="Samsung Galaxy S23 Ultra" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1071,7 +1095,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=85&auto=format&fit=crop" alt="Google Pixel 9 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/pixel-9-pro.png" alt="Google Pixel 9 Pro" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1082,7 +1106,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=85&auto=format&fit=crop" alt="iPhone 12 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone12promax.png" alt="iPhone 12 Pro Max" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1093,7 +1117,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Xiaomi 14 Ultra" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/xiaomi-14-ultra.png" alt="Xiaomi 14 Ultra" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1104,7 +1128,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=85&auto=format&fit=crop" alt="OnePlus 12" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/oneplus-12.png" alt="OnePlus 12" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1115,7 +1139,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=85&auto=format&fit=crop" alt="iPhone 16" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16-base.png" alt="iPhone 16" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1127,18 +1151,18 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
       <!-- Duplicate for seamless loop -->
       <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1678911820864-e5c67e784e89?w=400&q=85&auto=format&fit=crop" alt="iPhone 14 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone14pro.png" alt="iPhone 14 Pro" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
             <div class="sc-name">iPhone 14 Pro</div>
             <div class="sc-desc">Dynamic Island · 6.1" Super Retina XDR · A16 Bionic</div>
-            <a href="image/téléchargement.jpg" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
+            <a href="https://wa.me/22996217922?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20le%20iPhone%2014%20Pro" target="_blank" rel="noopener" class="sc-btn">En savoir plus →</a>
           </div>
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1434494878577-86c23bcb06b9?w=400&q=85&auto=format&fit=crop" alt="Apple Watch Ultra 2" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/apple-watch-ultra-2.png" alt="Apple Watch Ultra 2" loading="lazy" class="sc-img" style="object-fit: contain; padding: 10px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1149,7 +1173,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=400&q=85&auto=format&fit=crop" alt="iPhone 13 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone13promax.png" alt="iPhone 13 Pro Max" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1160,7 +1184,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy A55" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/samsung-a55.png" alt="Samsung Galaxy A55" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1171,7 +1195,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=400&q=85&auto=format&fit=crop" alt="iPad Air M2" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/ipad-air-m2.png" alt="iPad Air M2" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1182,7 +1206,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=400&q=85&auto=format&fit=crop" alt="iPhone SE 4" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone-se-4.png" alt="iPhone SE 4" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1193,7 +1217,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=85&auto=format&fit=crop" alt="Samsung Galaxy S23 Ultra" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/s23-ultra.png" alt="Samsung Galaxy S23 Ultra" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1204,7 +1228,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=85&auto=format&fit=crop" alt="Google Pixel 9 Pro" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/pixel-9-pro.png" alt="Google Pixel 9 Pro" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1215,7 +1239,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=400&q=85&auto=format&fit=crop" alt="iPhone 12 Pro Max" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone12promax.png" alt="iPhone 12 Pro Max" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1226,7 +1250,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=400&q=85&auto=format&fit=crop" alt="Xiaomi 14 Ultra" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/xiaomi-14-ultra.png" alt="Xiaomi 14 Ultra" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1237,7 +1261,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=400&q=85&auto=format&fit=crop" alt="OnePlus 12" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/oneplus-12.png" alt="OnePlus 12" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1248,7 +1272,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
         </div>
 <div class="sc-card">
           <div class="sc-img-wrap">
-            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=400&q=85&auto=format&fit=crop" alt="iPhone 16" loading="lazy" class="sc-img">
+            <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16-base.png" alt="iPhone 16" loading="lazy" class="sc-img" style="object-fit: contain; padding: 15px;">
             <div class="sc-img-overlay"></div>
           </div>
           <div class="sc-body">
@@ -1258,10 +1282,11 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
           </div>
         </div>
     </div>
+    </div>
   </div>
 
   <div class="cat-cta reveal" style="text-align:center;margin-top:56px;">
-    <a href="https://wa.me/22996217922?text=Bonjour%20Success%20Business%2C%20je%20veux%20voir%20tout%20le%20catalogue." target="_blank" rel="noopener" class="btn-wa-lg">💬 Demander le catalogue complet</a>
+    <a href="https://wa.me/22996217922?text=Bonjour%20SUCCÈS%20BUSINESS%2C%20je%20veux%20voir%20tout%20le%20catalogue." target="_blank" rel="noopener" class="btn-wa-lg">💬 Demander le catalogue complet</a>
   </div>
 </section>
 
@@ -1277,35 +1302,34 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
   <div class="vedettes-grid reveal">
     <div class="ved-card">
       <div class="ved-phone-wrap">
-        <!-- AJOUT : vraie photo iPhone -->
-        <img src="image/WhatsApp Image 2026-03-17 at 21.42.14.jpeg" alt="iPhone 15 Pro" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(207,10,10,.2));transition:transform .5s;" class="ved-real-img" loading="lazy">
+        <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16pro-desert.png" alt="iPhone 16 Pro Titane Désert - Success Business" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(207,10,10,.2));transition:transform .5s;" class="ved-real-img" loading="lazy">
       </div>
-      <div class="ved-model">iPhone 15 Pro</div>
-      <p class="ved-spec">Puce A17 Pro · Titane · 48 MP · USB-C · 6.1"</p>
+      <div class="ved-model">iPhone 16 Pro</div>
+      <p class="ved-spec">Finition Titane Désert · Puce A18 Pro · Camera Control · 6.3"</p>
       <span class="ved-badge">En stock</span><br>
-      <a href="image/WhatsApp Image 2026-03-17 at 21.42.15.jpeg" target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
+      <a href="https://wa.me/22996217922?text=Bonjour%20SUCCÈS%20BUSINESS%2C%20je%20souhaite%20commander%20l'iPhone%2016%20Pro%20Titane%20Desert." target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
     </div>
     <div class="ved-card">
       <div class="ved-phone-wrap">
-        <img src="image/WhatsApp Image 2026-03-17 at 21.42.14 (1).jpeg" alt="iPhone 16 Pro Max" style="height:140px;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(207,10,10,.35));transition:transform .5s;" class="ved-real-img" loading="lazy">
+        <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone16promax-desert-side.png" alt="iPhone 16 Pro Max Titane Désert - Success Business" style="height:140px;object-fit:contain;filter:drop-shadow(0 12px 28px rgba(207,10,10,.35));transition:transform .5s;" class="ved-real-img" loading="lazy">
       </div>
       <div class="ved-model">iPhone 16 Pro Max</div>
-      <p class="ved-spec">Puce A18 Pro · Camera Control · 5x Téléobjectif · 6.9"</p>
+      <p class="ved-spec">Écran 6.9" · Titane Désert · A18 Pro · Autonomie record</p>
       <span class="ved-badge">⭐ Top Vente</span><br>
-      <a href="https://wa.me/22996217922?text=Bonjour%20Success%20Business%2C%20iPhone%2016%20Pro%20Max." target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
+      <a href="https://wa.me/22996217922?text=Bonjour%20SUCCÈS%20BUSINESS%2C%20je%20souhaite%20commander%20l'iPhone%2016%20Pro%20Max." target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
     </div>
     <div class="ved-card">
       <div class="ved-phone-wrap">
-        <img src="image/téléchargement (13).jpg" alt="iPhone 14 Pro Max" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.12));transition:transform .5s;" class="ved-real-img" loading="lazy">
+        <img src="https://vscofsmjshfynmlyvunl.supabase.co/storage/v1/object/public/products/iphone15pro-natural.png" alt="iPhone 15 Pro Titane Naturel - Success Business" style="height:120px;object-fit:contain;filter:drop-shadow(0 8px 20px rgba(0,0,0,.12));transition:transform .5s;" class="ved-real-img" loading="lazy">
       </div>
-      <div class="ved-model">iPhone 14 Pro Max</div>
-      <p class="ved-spec">Puce A16 · Dynamic Island · 48 MP · Always-On · 6.7"</p>
+      <div class="ved-model">iPhone 15 Pro</div>
+      <p class="ved-spec">Titane Naturel · Puce A17 Pro · USB-C · Action Button</p>
       <span class="ved-badge">Promo</span><br>
-      <a href="https://wa.me/22996217922?text=Bonjour%20Success%20Business%2C%20iPhone%2014%20Pro%20Max." target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
+      <a href="https://wa.me/22996217922?text=Bonjour%20SUCCÈS%20BUSINESS%2C%20je%20souhaite%20profiter%20de%20la%20promo%20sur%20l'iPhone%2015%20Pro." target="_blank" rel="noopener" class="btn-wa" style="margin-top:14px;">💬 En savoir plus</a>
     </div>
   </div>
   <div class="vedettes-cta reveal" style="transition-delay:.15s">
-    <a href="https://wa.me/22996217922?text=Bonjour%20Success%20Business%20!" target="_blank" rel="noopener" class="btn-wa-lg">💬 Commander maintenant sur WhatsApp</a>
+    <a href="https://wa.me/22996217922?text=Bonjour%20SUCCÈS%20BUSINESS%20!" target="_blank" rel="noopener" class="btn-wa-lg">💬 Commander maintenant sur WhatsApp</a>
   </div>
 </section>
 
@@ -1318,12 +1342,12 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
   <div class="avis-wrap">
     <div class="avis-track">
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Troqué mon Samsung S21 contre un iPhone 14 Pro — estimation juste, transaction rapide. Je recommande à 200% !"</p><div class="avis-author"><div class="avis-av">👨🏾</div><div><div class="avis-name">Koffi Mensah</div><div class="avis-role">Client · Cotonou</div></div></div></div>
-      <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"iPhone 16 Pro reçu en parfait état, livré en 2h à Cadjehoun. Prix imbattable. Bravo Success Business !"</p><div class="avis-author"><div class="avis-av">👩🏾</div><div><div class="avis-name">Aïsha Dossou</div><div class="avis-role">Cliente · Cadjehoun</div></div></div></div>
+      <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"iPhone 16 Pro reçu en parfait état, livré en 2h à Cadjehoun. Prix imbattable. Bravo SUCCÈS BUSINESS !"</p><div class="avis-author"><div class="avis-av">👩🏾</div><div><div class="avis-name">Aïsha Dossou</div><div class="avis-role">Cliente · Cadjehoun</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Équipe sérieuse et professionnelle. Mon entreprise s'approvisionne ici. Partenariat de confiance."</p><div class="avis-author"><div class="avis-av">🏢</div><div><div class="avis-name">Tech Solutions SARL</div><div class="avis-role">Entreprise partenaire</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Le meilleur magasin de téléphone au Bénin. Transparent sur les prix, honnête sur l'état des appareils."</p><div class="avis-author"><div class="avis-av">👨🏾</div><div><div class="avis-name">Roland Agbodjan</div><div class="avis-role">Client fidèle</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Ma fille voulait un iPhone pour ses études. Prix accessible, garanti 3 mois. Je suis rassuré !"</p><div class="avis-author"><div class="avis-av">👨🏿</div><div><div class="avis-name">Papa Gbêdji</div><div class="avis-role">Client · Porto-Novo</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Troqué mon Samsung S21 contre un iPhone 14 Pro — estimation juste, transaction rapide. Je recommande à 200% !"</p><div class="avis-author"><div class="avis-av">👨🏾</div><div><div class="avis-name">Koffi Mensah</div><div class="avis-role">Client · Cotonou</div></div></div></div>
-      <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"iPhone 16 Pro reçu en parfait état, livré en 2h à Cadjehoun. Prix imbattable. Bravo Success Business !"</p><div class="avis-author"><div class="avis-av">👩🏾</div><div><div class="avis-name">Aïsha Dossou</div><div class="avis-role">Cliente · Cadjehoun</div></div></div></div>
+      <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"iPhone 16 Pro reçu en parfait état, livré en 2h à Cadjehoun. Prix imbattable. Bravo SUCCÈS BUSINESS !"</p><div class="avis-author"><div class="avis-av">👩🏾</div><div><div class="avis-name">Aïsha Dossou</div><div class="avis-role">Cliente · Cadjehoun</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Équipe sérieuse et professionnelle. Mon entreprise s'approvisionne ici. Partenariat de confiance."</p><div class="avis-author"><div class="avis-av">🏢</div><div><div class="avis-name">Tech Solutions SARL</div><div class="avis-role">Entreprise partenaire</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Le meilleur magasin de téléphone au Bénin. Transparent sur les prix, honnête sur l'état des appareils."</p><div class="avis-author"><div class="avis-av">👨🏾</div><div><div class="avis-name">Roland Agbodjan</div><div class="avis-role">Client fidèle</div></div></div></div>
       <div class="avis-card"><div class="avis-stars">★★★★★</div><p class="avis-text">"Ma fille voulait un iPhone pour ses études. Prix accessible, garanti 3 mois. Je suis rassuré !"</p><div class="avis-author"><div class="avis-av">👨🏿</div><div><div class="avis-name">Papa Gbêdji</div><div class="avis-role">Client · Porto-Novo</div></div></div></div>
@@ -1336,9 +1360,9 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
   <div class="footer-grid">
     <div class="footer-brand reveal-l">
       <a href="#hero" class="nav-brand">
-    <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="Success Business Logo" class="nav-logo-img">
+    <img src="image/6a2a2393-ba33-46a3-b1ba-9492ca09b628.jpg" alt="SUCCÈS BUSINESS Logo" class="nav-logo-img">
     <div class="nav-logo-text">
-      <div class="nav-logo-name"><span>Success</span> Business</div>
+      <div class="nav-logo-name"><span>SUCCÈS</span> BUSINESS</div>
     </div>
   </a>
       <p>Votre partenaire de confiance pour l'achat, la vente et l'échange de smartphones premium au Bénin.</p>
@@ -1414,7 +1438,7 @@ footer{background:var(--bg2);border-top:1px solid rgba(207,10,10,.1);padding:72p
     </div>
   </div>
   <div class="footer-bar">
-    <span class="fcopy">© 2025 <span>Success Business</span>. Tous droits réservés.</span>
+    <span class="fcopy">© 2025 <span>SUCCÈS BUSINESS</span>. Tous droits réservés.</span>
     <span class="fcopy">Site conçu par <span>KEDYS Agency</span></span>
   </div>
 </footer>
@@ -1720,6 +1744,16 @@ document.querySelectorAll('.fg-item').forEach(item=>{
   item.addEventListener('mouseenter',()=>gsap.to(item,{y:-4,boxShadow:'0 12px 32px rgba(207,10,10,.14)',duration:.35,ease:'power2.out'}));
   item.addEventListener('mouseleave',()=>gsap.to(item,{y:0,boxShadow:'',duration:.45,ease:'power3.out'}));
 });
+
+/* ── CATALOGUE MANUAL SCROLL ── */
+function scrollCat(id, dir) {
+  const container = document.getElementById(id);
+  const firstCard = container.querySelector('.sc-card');
+  if (firstCard) {
+    const scrollStep = firstCard.offsetWidth + 20; // Largeur + gap
+    container.scrollBy({ left: dir * scrollStep, behavior: 'smooth' });
+  }
+}
 
 </script>
 </body>
